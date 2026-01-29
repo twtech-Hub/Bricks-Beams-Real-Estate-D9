@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Iron Loft | Project Details</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brick: {
+                            light: '#fdba74',
+                            main: '#c2410c',
+                            dark: '#7c2d12',
+                        },
+                        concrete: {
+                            light: '#f8fafc',
+                            medium: '#cbd5e1',
+                            dark: '#334155',
+                            black: '#0f172a'
+                        }
+                    },
+                    fontFamily: {
+                        header: ['"Oswald"', 'sans-serif'],
+                        body: ['"Open Sans"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .fade-in { animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body class="bg-concrete-light text-concrete-dark font-body antialiased">
+
+    <nav id="navbar" class="sticky top-0 z-50 bg-white shadow-lg transition-all duration-300">
+        <div class="max-w-[1400px] mx-auto px-6 h-20 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 group">
+                <div class="h-10 w-10 bg-brick-main text-white flex items-center justify-center font-header font-bold text-xl border-2 border-brick-dark group-hover:bg-concrete-black transition">B</div>
+                <div class="flex flex-col">
+                    <span class="font-header font-bold text-2xl text-concrete-black uppercase leading-none tracking-tighter">Brick<span class="text-brick-main">&</span>Beam</span>
+                    <span class="text-[10px] uppercase tracking-[0.3em] text-gray-400 font-bold">Real Estate</span>
+                </div>
+            </a>
+            <ul class="hidden xl:flex items-center gap-8 font-header font-medium text-sm tracking-widest uppercase text-concrete-dark">
+                <li><a href="index.html" class="hover:text-brick-main transition">Home</a></li>
+                <li><a href="listings.html" class="hover:text-brick-main transition">Buy</a></li>
+                <li><a href="project_details.html" class="text-brick-main border-b-2 border-brick-main pb-1">Projects</a></li>
+                <li><a href="land.html" class="hover:text-brick-main transition">Land</a></li>
+                <li><a href="sell.html" class="hover:text-brick-main transition">Sell</a></li>
+                <li><a href="contact.html" class="hover:text-brick-main transition">Contact</a></li>
+            </ul>
+            <div class="flex items-center gap-4">
+                <a href="listings.html" class="hidden md:inline-block font-header font-bold uppercase text-xs hover:text-brick-main transition"><i class="fa-solid fa-arrow-left mr-2"></i> Back to Search</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="relative h-[60vh] bg-concrete-black">
+        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=2000" class="absolute inset-0 w-full h-full object-cover opacity-50 mix-blend-overlay">
+        <div class="absolute bottom-0 left-0 w-full bg-gradient-to-t from-concrete-black to-transparent pt-20 pb-10 px-6">
+            <div class="max-w-[1400px] mx-auto flex flex-col md:flex-row justify-between items-end">
+                <div>
+                    <span class="bg-brick-main text-white px-4 py-1 font-header font-bold uppercase tracking-widest text-xs mb-4 inline-block">Ready To Move</span>
+                    <h1 class="font-header font-bold text-4xl md:text-6xl text-white uppercase mb-2">The Iron Loft</h1>
+                    <p class="text-gray-300 text-lg"><i class="fa-solid fa-location-dot text-brick-main mr-2"></i> Road 71, Gulshan 2, Dhaka</p>
+                </div>
+                <div class="text-right mt-6 md:mt-0">
+                    <p class="font-header font-bold text-4xl text-white">৳ 4.5 Cr</p>
+                    <p class="text-sm text-gray-400 uppercase tracking-widest font-bold">Package Price</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-white border-b border-gray-200">
+        <div class="max-w-[1400px] mx-auto px-6 py-6 grid grid-cols-2 md:grid-cols-4 gap-6 text-center divide-x divide-gray-100">
+            <div>
+                <p class="text-xs font-bold text-gray-400 uppercase tracking-widest">Size</p>
+                <p class="font-header font-bold text-2xl text-concrete-black">2,650 <span class="text-sm">sft</span></p>
+            </div>
+            <div>
+                <p class="text-xs font-bold text-gray-400 uppercase tracking-widest">Layout</p>
+                <p class="font-header font-bold text-2xl text-concrete-black">4 Bed / 4 Bath</p>
+            </div>
+            <div>
+                <p class="text-xs font-bold text-gray-400 uppercase tracking-widest">Floor</p>
+                <p class="font-header font-bold text-2xl text-concrete-black">7th (South)</p>
+            </div>
+            <div>
+                <p class="text-xs font-bold text-gray-400 uppercase tracking-widest">Parking</p>
+                <p class="font-header font-bold text-2xl text-concrete-black">2 Slots</p>
+            </div>
+        </div>
+    </div>
+
+    <section class="max-w-[1400px] mx-auto px-6 py-12 grid lg:grid-cols-3 gap-12">
+        
+        <div class="lg:col-span-2 space-y-12">
+            
+            <div>
+                <div class="h-[450px] bg-gray-200 mb-4 overflow-hidden relative group">
+                    <img id="mainImage" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1200" class="w-full h-full object-cover transition duration-500 fade-in">
+                    <button class="absolute top-4 right-4 bg-white p-2 text-concrete-black shadow-lg hover:text-brick-main transition"><i class="fa-solid fa-expand"></i></button>
+                </div>
+                <div class="grid grid-cols-4 gap-4">
+                    <img onclick="changeImage(this.src)" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=400" class="h-24 w-full object-cover cursor-pointer hover:opacity-75 border-2 border-transparent hover:border-brick-main transition">
+                    <img onclick="changeImage(this.src)" src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?q=80&w=400" class="h-24 w-full object-cover cursor-pointer hover:opacity-75 border-2 border-transparent hover:border-brick-main transition">
+                    <img onclick="changeImage(this.src)" src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=400" class="h-24 w-full object-cover cursor-pointer hover:opacity-75 border-2 border-transparent hover:border-brick-main transition">
+                    <img onclick="changeImage(this.src)" src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?q=80&w=400" class="h-24 w-full object-cover cursor-pointer hover:opacity-75 border-2 border-transparent hover:border-brick-main transition">
+                </div>
+            </div>
+
+            <div>
+                <h3 class="font-header font-bold text-2xl text-concrete-black uppercase mb-6 border-l-4 border-brick-main pl-4">Property Overview</h3>
+                <p class="text-gray-600 leading-relaxed mb-6">
+                    A masterpiece of modern industrial design located in the diplomatic zone of Gulshan. The Iron Loft offers an expansive open-plan living area with exposed concrete ceilings and floor-to-ceiling windows ensuring maximum natural light.
+                </p>
+                <p class="text-gray-600 leading-relaxed">
+                    Constructed by a Tier-1 developer, this building complies with BNBC earthquake resistance codes. The unit features imported marble flooring, a modular kitchen with built-in cabinets, and VRF air conditioning provisions. Ideally suited for high-net-worth individuals seeking privacy and security.
+                </p>
+            </div>
+
+            <div>
+                <h3 class="font-header font-bold text-2xl text-concrete-black uppercase mb-6 border-l-4 border-brick-main pl-4">Solid Amenities</h3>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-y-4 gap-x-8">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-bolt text-brick-main text-xl"></i>
+                        <span class="text-sm font-bold text-gray-700">Full Backup Generator</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-fire text-brick-main text-xl"></i>
+                        <span class="text-sm font-bold text-gray-700">Titas Gas Connection</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-elevator text-brick-main text-xl"></i>
+                        <span class="text-sm font-bold text-gray-700">2 High-Speed Lifts</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-shield-halved text-brick-main text-xl"></i>
+                        <span class="text-sm font-bold text-gray-700">24/7 Armed Security</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-dumbbell text-brick-main text-xl"></i>
+                        <span class="text-sm font-bold text-gray-700">Rooftop Gym</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-mosque text-brick-main text-xl"></i>
+                        <span class="text-sm font-bold text-gray-700">Prayer Room</span>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="font-header font-bold text-2xl text-concrete-black uppercase mb-6 border-l-4 border-brick-main pl-4">Floor Plans</h3>
+                <div class="border border-gray-200 p-6 bg-white">
+                    <div class="flex gap-4 mb-6 border-b border-gray-200">
+                        <button onclick="openTab('planA')" class="pb-2 text-sm font-bold uppercase tracking-widest text-brick-main border-b-2 border-brick-main focus:outline-none">Unit A (South)</button>
+                        <button onclick="openTab('planB')" class="pb-2 text-sm font-bold uppercase tracking-widest text-gray-400 hover:text-concrete-black focus:outline-none">Unit B (North)</button>
+                    </div>
+                    
+                    <div id="planA" class="tab-content fade-in">
+                        <img src="https://images.unsplash.com/photo-1599577533038-a9243725b741?q=80&w=800" class="w-full h-auto opacity-80 hover:opacity-100 transition">
+                    </div>
+                    <div id="planB" class="tab-content hidden fade-in">
+                        <div class="h-64 bg-gray-100 flex items-center justify-center text-gray-400 italic">
+                            Unit B Layout Image Placeholder
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="font-header font-bold text-2xl text-concrete-black uppercase mb-6 border-l-4 border-brick-main pl-4">Video Tour</h3>
+                <div class="aspect-video bg-black flex items-center justify-center relative group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?q=80&w=1000" class="absolute inset-0 w-full h-full object-cover opacity-60">
+                    <div class="w-20 h-20 border-4 border-white rounded-full flex items-center justify-center text-white text-3xl relative z-10 group-hover:bg-brick-main group-hover:border-brick-main transition">
+                        <i class="fa-solid fa-play ml-2"></i>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <aside class="lg:col-span-1 space-y-8">
+            
+            <div class="bg-white p-8 shadow-lg border-t-8 border-brick-main sticky top-24">
+                <h4 class="font-header font-bold text-xl uppercase mb-6">Interested?</h4>
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="w-16 h-16 bg-gray-300 rounded-full overflow-hidden">
+                        <img src="https://randomuser.me/api/portraits/men/46.jpg" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <p class="font-bold text-concrete-dark">Mr. Kabir Hossain</p>
+                        <p class="text-xs text-gray-500 uppercase tracking-widest">Senior Consultant</p>
+                        <p class="text-xs text-brick-main font-bold mt-1"><i class="fa-solid fa-star"></i> 4.9/5</p>
+                    </div>
+                </div>
+                <form class="space-y-4">
+                    <input type="text" placeholder="Your Name" class="w-full bg-concrete-light border-none p-3 text-sm focus:ring-2 focus:ring-brick-main outline-none">
+                    <input type="text" placeholder="Phone Number" class="w-full bg-concrete-light border-none p-3 text-sm focus:ring-2 focus:ring-brick-main outline-none">
+                    <input type="email" placeholder="Email Address" class="w-full bg-concrete-light border-none p-3 text-sm focus:ring-2 focus:ring-brick-main outline-none">
+                    <textarea rows="3" placeholder="I'm interested in The Iron Loft..." class="w-full bg-concrete-light border-none p-3 text-sm focus:ring-2 focus:ring-brick-main outline-none"></textarea>
+                    <button class="w-full bg-concrete-black text-white py-3 font-header font-bold uppercase tracking-widest text-xs hover:bg-brick-main transition">Send Inquiry</button>
+                </form>
+                <div class="mt-6 flex gap-2">
+                    <button class="flex-1 border border-concrete-black py-2 font-header font-bold text-xs uppercase hover:bg-concrete-black hover:text-white transition">Call</button>
+                    <button class="flex-1 bg-green-600 text-white py-2 font-header font-bold text-xs uppercase hover:bg-green-700 transition"><i class="fa-brands fa-whatsapp mr-1"></i> Chat</button>
+                </div>
+            </div>
+
+            <div class="bg-concrete-dark p-8 text-white">
+                <h4 class="font-header font-bold text-xl uppercase mb-6 flex items-center gap-2"><i class="fa-solid fa-calculator text-brick-main"></i> Mortgage Estimator</h4>
+                
+                <div class="space-y-4 text-sm">
+                    <div>
+                        <label class="block text-gray-400 mb-1">Property Price (BDT)</label>
+                        <input type="number" id="loanAmount" value="45000000" class="w-full bg-white/10 border-none p-2 text-white focus:ring-1 focus:ring-brick-main outline-none">
+                    </div>
+                    <div class="flex gap-4">
+                        <div>
+                            <label class="block text-gray-400 mb-1">Down Payment (%)</label>
+                            <input type="number" id="downPayment" value="30" class="w-full bg-white/10 border-none p-2 text-white focus:ring-1 focus:ring-brick-main outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-gray-400 mb-1">Interest Rate (%)</label>
+                            <input type="number" id="interestRate" value="9" class="w-full bg-white/10 border-none p-2 text-white focus:ring-1 focus:ring-brick-main outline-none">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-gray-400 mb-1">Loan Period (Years)</label>
+                        <input type="range" id="loanTerm" min="5" max="25" value="15" class="w-full accent-brick-main h-1 bg-gray-600 rounded-lg appearance-none cursor-pointer">
+                        <div class="flex justify-between text-xs text-gray-400 mt-1">
+                            <span>5 Yrs</span>
+                            <span id="termDisplay" class="text-brick-main font-bold">15 Years</span>
+                            <span>25 Yrs</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-gray-700">
+                    <p class="text-xs text-gray-400 uppercase tracking-widest">Estimated Monthly EMI</p>
+                    <p id="emiOutput" class="font-header font-bold text-3xl text-brick-light mt-2">৳ 0</p>
+                </div>
+            </div>
+
+            <div class="bg-gray-200 h-64 relative grayscale hover:grayscale-0 transition duration-500">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14602.700345091516!2d90.4798226!3d23.7946979!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755c8c4c322649b%3A0x6b0432243d47d4e4!2sPurbachal%20New%20Town%2C%20Dhaka!5e0!3m2!1sen!2sbd!4v1689654123456!5m2!1sen!2sbd" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+
+        </aside>
+    </section>
+
+    <section class="py-16 px-6 bg-white border-t border-gray-200">
+        <div class="max-w-[1400px] mx-auto">
+            <h2 class="font-header font-bold text-3xl text-concrete-black uppercase mb-10">Similar Properties</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <a href="#" class="group block">
+                    <div class="h-48 overflow-hidden mb-4 bg-gray-100">
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=400" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <h4 class="font-header font-bold text-lg uppercase group-hover:text-brick-main transition">Banani Heights</h4>
+                    <p class="text-sm text-gray-500 mb-2">Road 11 • 2,400 sft</p>
+                    <p class="font-bold text-concrete-black">৳ 3.8 Cr</p>
+                </a>
+                <a href="#" class="group block">
+                    <div class="h-48 overflow-hidden mb-4 bg-gray-100">
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=400" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <h4 class="font-header font-bold text-lg uppercase group-hover:text-brick-main transition">Baridhara Lakeview</h4>
+                    <p class="text-sm text-gray-500 mb-2">Park Road • 3,000 sft</p>
+                    <p class="font-bold text-concrete-black">৳ 5.5 Cr</p>
+                </a>
+                <a href="#" class="group block">
+                    <div class="h-48 overflow-hidden mb-4 bg-gray-100">
+                        <img src="https://images.unsplash.com/photo-1484154218962-a1c002085d2f?q=80&w=400" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <h4 class="font-header font-bold text-lg uppercase group-hover:text-brick-main transition">Gulshan North</h4>
+                    <p class="text-sm text-gray-500 mb-2">Road 90 • 2,100 sft</p>
+                    <p class="font-bold text-concrete-black">৳ 3.2 Cr</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-concrete-black text-white pt-20 pb-10">
+        <div class="max-w-[1400px] mx-auto px-6 grid md:grid-cols-4 gap-12 mb-16 border-b border-gray-800 pb-12">
+            <div>
+                <a href="#" class="font-header font-bold text-2xl uppercase tracking-tighter block mb-6">Brick<span class="text-brick-main">&</span>Beam</a>
+                <p class="text-gray-500 text-sm leading-relaxed mb-6">Redefining Real Estate in Bangladesh with integrity, transparency, and solid architectural principles.</p>
+            </div>
+            <div>
+                <h4 class="font-header font-bold text-lg uppercase mb-6 text-gray-300">Navigate</h4>
+                <ul class="space-y-3 font-header text-sm tracking-wide text-gray-500">
+                    <li><a href="listings.html" class="hover:text-white transition">Buy Property</a></li>
+                    <li><a href="sell.html" class="hover:text-white transition">Sell Property</a></li>
+                    <li><a href="land.html" class="hover:text-white transition">Landshare</a></li>
+                    <li><a href="projects.html" class="hover:text-white transition">New Projects</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-header font-bold text-lg uppercase mb-6 text-gray-300">Company</h4>
+                <ul class="space-y-3 font-header text-sm tracking-wide text-gray-500">
+                    <li><a href="#" class="hover:text-white transition">About Us</a></li>
+                    <li><a href="#" class="hover:text-white transition">Careers</a></li>
+                    <li><a href="#" class="hover:text-white transition">Privacy Policy</a></li>
+                    <li><a href="#" class="hover:text-white transition">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-header font-bold text-lg uppercase mb-6 text-gray-300">Contact</h4>
+                <ul class="space-y-4 text-sm text-gray-500">
+                    <li class="flex items-start gap-3"><i class="fa-solid fa-location-dot mt-1 text-brick-main"></i> Level 5, Brick Tower, Gulshan 1, Dhaka-1212</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-phone text-brick-main"></i> +880 1711 555 666</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-envelope text-brick-main"></i> info@brickandbeam.bd</li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-[1400px] mx-auto px-6 text-center text-gray-600 text-xs font-header uppercase tracking-widest">
+            <p>&copy; 2026 Brick & Beam Real Estate. Built for strength.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Image Gallery Logic
+        function changeImage(src) {
+            const mainImg = document.getElementById('mainImage');
+            mainImg.style.opacity = '0'; // Fade out
+            setTimeout(() => {
+                mainImg.src = src;
+                mainImg.style.opacity = '1'; // Fade in
+            }, 200);
+        }
+
+        // 2. Tab Logic
+        function openTab(tabId) {
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.add('hidden'));
+            document.getElementById(tabId).classList.remove('hidden');
+        }
+
+        // 3. Mortgage Calculator Logic
+        const loanInput = document.getElementById('loanAmount');
+        const downInput = document.getElementById('downPayment');
+        const rateInput = document.getElementById('interestRate');
+        const termInput = document.getElementById('loanTerm');
+        const termDisplay = document.getElementById('termDisplay');
+        const emiOutput = document.getElementById('emiOutput');
+
+        function calculateEMI() {
+            // Get values
+            let price = parseFloat(loanInput.value) || 0;
+            let downPercent = parseFloat(downInput.value) || 0;
+            let rate = parseFloat(rateInput.value) || 0;
+            let years = parseFloat(termInput.value) || 0;
+
+            // Update UI
+            termDisplay.innerText = years + " Years";
+
+            // Calc
+            let principal = price - (price * (downPercent / 100));
+            let monthlyRate = (rate / 100) / 12;
+            let months = years * 12;
+
+            if(principal > 0 && rate > 0 && years > 0) {
+                let emi = (principal * monthlyRate * Math.pow(1 + monthlyRate, months)) / (Math.pow(1 + monthlyRate, months) - 1);
+                emiOutput.innerText = "৳ " + Math.round(emi).toLocaleString();
+            } else {
+                emiOutput.innerText = "৳ 0";
+            }
+        }
+
+        // Attach listeners
+        [loanInput, downInput, rateInput, termInput].forEach(input => {
+            input.addEventListener('input', calculateEMI);
+        });
+
+        // Init
+        calculateEMI();
+    </script>
+
+</body>
+</html>

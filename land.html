@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Land & Joint Venture | Brick & Beam</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brick: {
+                            light: '#fdba74',
+                            main: '#c2410c',
+                            dark: '#7c2d12',
+                        },
+                        concrete: {
+                            light: '#f8fafc',
+                            medium: '#cbd5e1',
+                            dark: '#334155',
+                            black: '#0f172a'
+                        }
+                    },
+                    fontFamily: {
+                        header: ['"Oswald"', 'sans-serif'],
+                        body: ['"Open Sans"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .progress-bar { transition: width 1.5s ease-out; }
+    </style>
+</head>
+<body class="bg-concrete-light text-concrete-dark font-body antialiased">
+
+    <nav id="navbar" class="sticky top-0 z-50 bg-white shadow-lg transition-all duration-300">
+        <div class="max-w-[1400px] mx-auto px-6 h-20 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 group">
+                <div class="h-10 w-10 bg-brick-main text-white flex items-center justify-center font-header font-bold text-xl border-2 border-brick-dark group-hover:bg-concrete-black transition">B</div>
+                <div class="flex flex-col">
+                    <span class="font-header font-bold text-2xl text-concrete-black uppercase leading-none tracking-tighter">Brick<span class="text-brick-main">&</span>Beam</span>
+                    <span class="text-[10px] uppercase tracking-[0.3em] text-gray-400 font-bold">Real Estate</span>
+                </div>
+            </a>
+            <ul class="hidden xl:flex items-center gap-8 font-header font-medium text-sm tracking-widest uppercase text-concrete-dark">
+                <li><a href="index.html" class="hover:text-brick-main transition">Home</a></li>
+                <li><a href="listings.html" class="hover:text-brick-main transition">Buy</a></li>
+                <li><a href="project_details.html" class="hover:text-brick-main transition">Projects</a></li>
+                <li><a href="land.html" class="text-brick-main border-b-2 border-brick-main pb-1">Land</a></li>
+                <li><a href="sell.html" class="hover:text-brick-main transition">Sell</a></li>
+                <li><a href="contact.html" class="hover:text-brick-main transition">Contact</a></li>
+            </ul>
+            <div class="flex items-center gap-4">
+                <a href="contact.html" class="hidden md:inline-block bg-concrete-black text-white px-6 py-2 font-header font-bold uppercase tracking-wider text-xs border border-transparent hover:bg-white hover:text-concrete-black hover:border-concrete-black transition">Book Viewing</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="relative h-[70vh] flex items-center justify-center bg-concrete-black text-white text-center overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=2000')] bg-cover bg-center opacity-40"></div>
+        <div class="relative z-10 px-6 max-w-4xl">
+            <span class="text-brick-main font-header font-bold uppercase tracking-[0.3em] text-sm">Secure Your Legacy</span>
+            <h1 class="font-header font-bold text-5xl md:text-7xl uppercase mt-4 mb-6">Ground Zero for <br>Growth.</h1>
+            <p class="text-gray-300 text-lg mb-10 max-w-2xl mx-auto font-light">
+                Invest in RAJUK approved plots in Purbachal and Bashundhara. Join our Landshare groups to build at cost price.
+            </p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center">
+                <a href="#active-groups" class="bg-brick-main text-white px-8 py-3 font-header font-bold uppercase tracking-widest text-xs hover:bg-white hover:text-brick-main transition">Join Landshare</a>
+                <a href="#plots" class="border border-white text-white px-8 py-3 font-header font-bold uppercase tracking-widest text-xs hover:bg-white hover:text-concrete-black transition">Buy Individual Plot</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="py-24 px-6 bg-white">
+        <div class="max-w-[1400px] mx-auto grid lg:grid-cols-2 gap-16 items-center">
+            <div>
+                <span class="text-brick-main font-header font-bold uppercase tracking-widest text-sm">The Smart Way</span>
+                <h2 class="font-header font-bold text-4xl text-concrete-black mt-2 mb-6 uppercase">Why Pay Developer Profit?</h2>
+                <p class="text-gray-600 leading-relaxed mb-6">
+                    In the traditional model, developers charge a 30-40% premium on apartments. With the **Landshare (Joint Venture)** model, you pool money with 10-20 professionals, buy the land directly, and construct the building.
+                </p>
+                <ul class="space-y-4 font-header text-sm text-concrete-dark uppercase tracking-wider">
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-check text-brick-main"></i> Save 40% on Total Cost</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-check text-brick-main"></i> Full Transparency on Material Costs</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-check text-brick-main"></i> Land Registered in Your Name</li>
+                </ul>
+            </div>
+            <div class="relative border-4 border-concrete-dark p-2">
+                <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=800" class="w-full h-full object-cover grayscale hover:grayscale-0 transition duration-700">
+                <div class="absolute bottom-6 left-6 bg-brick-main text-white p-6 shadow-xl">
+                    <p class="font-header font-bold text-3xl">40%</p>
+                    <p class="text-xs uppercase tracking-widest">Guaranteed Savings</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="active-groups" class="py-24 px-6 bg-concrete-light border-y border-gray-200">
+        <div class="max-w-[1400px] mx-auto">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <h2 class="font-header font-bold text-3xl text-concrete-black uppercase">Open Landshare Groups</h2>
+                    <p class="text-gray-500 text-sm mt-2">Verified groups currently accepting members.</p>
+                </div>
+                <a href="contact.html" class="text-brick-main font-header font-bold text-xs uppercase tracking-widest border-b border-brick-main pb-1 hover:text-concrete-black hover:border-concrete-black transition">Start New Group</a>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 border-t-4 border-brick-main shadow-sm hover:shadow-xl transition group">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="font-header font-bold text-xl uppercase">Purbachal Sector 21</h3>
+                        <span class="bg-green-100 text-green-800 text-[10px] font-bold px-2 py-1 uppercase tracking-wider">Filling Fast</span>
+                    </div>
+                    <p class="text-sm text-gray-500 mb-6">5 Katha • South Facing • G+9 Building</p>
+                    
+                    <div class="mb-2 flex justify-between text-xs font-bold text-concrete-dark uppercase tracking-widest">
+                        <span>Funded</span>
+                        <span class="count-display">0%</span>
+                    </div>
+                    <div class="w-full bg-gray-200 h-2 mb-6">
+                        <div class="progress-bar bg-brick-main h-2 w-0" data-width="85%"></div>
+                    </div>
+
+                    <div class="flex justify-between items-center border-t border-gray-100 pt-4">
+                        <div>
+                            <p class="text-[10px] text-gray-400 uppercase font-bold">Est. Cost / Share</p>
+                            <p class="font-header font-bold text-lg text-concrete-black">৳ 65 Lac</p>
+                        </div>
+                        <button class="bg-concrete-black text-white px-4 py-2 font-header font-bold text-xs uppercase hover:bg-brick-main transition">Join</button>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 border-t-4 border-concrete-dark shadow-sm hover:shadow-xl transition group">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="font-header font-bold text-xl uppercase">Bashundhara Block N</h3>
+                        <span class="bg-blue-100 text-blue-800 text-[10px] font-bold px-2 py-1 uppercase tracking-wider">New</span>
+                    </div>
+                    <p class="text-sm text-gray-500 mb-6">10 Katha • Corner Plot • G+10 Building</p>
+                    
+                    <div class="mb-2 flex justify-between text-xs font-bold text-concrete-dark uppercase tracking-widest">
+                        <span>Funded</span>
+                        <span class="count-display">0%</span>
+                    </div>
+                    <div class="w-full bg-gray-200 h-2 mb-6">
+                        <div class="progress-bar bg-concrete-dark h-2 w-0" data-width="30%"></div>
+                    </div>
+
+                    <div class="flex justify-between items-center border-t border-gray-100 pt-4">
+                        <div>
+                            <p class="text-[10px] text-gray-400 uppercase font-bold">Est. Cost / Share</p>
+                            <p class="font-header font-bold text-lg text-concrete-black">৳ 95 Lac</p>
+                        </div>
+                        <button class="bg-concrete-black text-white px-4 py-2 font-header font-bold text-xs uppercase hover:bg-brick-main transition">Join</button>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 border-t-4 border-concrete-dark shadow-sm hover:shadow-xl transition group">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="font-header font-bold text-xl uppercase">Jolshiri Central</h3>
+                        <span class="bg-orange-100 text-orange-800 text-[10px] font-bold px-2 py-1 uppercase tracking-wider">Last Slot</span>
+                    </div>
+                    <p class="text-sm text-gray-500 mb-6">3 Katha • Park View • G+7 Building</p>
+                    
+                    <div class="mb-2 flex justify-between text-xs font-bold text-concrete-dark uppercase tracking-widest">
+                        <span>Funded</span>
+                        <span class="count-display">0%</span>
+                    </div>
+                    <div class="w-full bg-gray-200 h-2 mb-6">
+                        <div class="progress-bar bg-brick-main h-2 w-0" data-width="95%"></div>
+                    </div>
+
+                    <div class="flex justify-between items-center border-t border-gray-100 pt-4">
+                        <div>
+                            <p class="text-[10px] text-gray-400 uppercase font-bold">Est. Cost / Share</p>
+                            <p class="font-header font-bold text-lg text-concrete-black">৳ 45 Lac</p>
+                        </div>
+                        <button class="bg-concrete-black text-white px-4 py-2 font-header font-bold text-xs uppercase hover:bg-brick-main transition">Join</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-white">
+        <div class="max-w-[1000px] mx-auto">
+            <h2 class="font-header font-bold text-3xl text-concrete-black uppercase mb-10 text-center">Cost Analysis (Per Sq Ft)</h2>
+            <div class="overflow-x-auto border border-gray-200">
+                <table class="w-full text-left font-header uppercase text-sm tracking-wide">
+                    <thead>
+                        <tr class="bg-concrete-black text-white">
+                            <th class="p-6">Expense Head</th>
+                            <th class="p-6">Developer Flat</th>
+                            <th class="p-6 bg-brick-main">Landshare Flat</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-gray-600 font-bold text-xs">
+                        <tr class="border-b border-gray-100 hover:bg-gray-50">
+                            <td class="p-6">Land Cost</td>
+                            <td class="p-6">Included</td>
+                            <td class="p-6 text-brick-main">At Actuals</td>
+                        </tr>
+                        <tr class="border-b border-gray-100 hover:bg-gray-50">
+                            <td class="p-6">Construction Material</td>
+                            <td class="p-6">Included</td>
+                            <td class="p-6 text-brick-main">At Actuals</td>
+                        </tr>
+                        <tr class="border-b border-gray-100 hover:bg-gray-50">
+                            <td class="p-6">Marketing Cost</td>
+                            <td class="p-6 text-red-600">+ 10%</td>
+                            <td class="p-6 text-green-600">0%</td>
+                        </tr>
+                        <tr class="border-b border-gray-100 hover:bg-gray-50">
+                            <td class="p-6">Developer Profit</td>
+                            <td class="p-6 text-red-600">+ 25%</td>
+                            <td class="p-6 text-green-600">0%</td>
+                        </tr>
+                        <tr class="bg-gray-100 text-concrete-black text-base">
+                            <td class="p-6">Total Estimated</td>
+                            <td class="p-6">৳ 9,500 /sft</td>
+                            <td class="p-6">৳ 5,800 /sft</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section id="plots" class="py-24 px-6 bg-concrete-light">
+        <div class="max-w-[1400px] mx-auto">
+            <h2 class="font-header font-bold text-3xl text-concrete-black uppercase mb-10 border-l-4 border-brick-main pl-4">Exclusive Plots</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-6 border border-gray-200 hover:border-brick-main transition group cursor-pointer">
+                    <div class="h-40 bg-gray-200 mb-4 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=400" class="w-full h-full object-cover transition duration-500 group-hover:scale-110 grayscale group-hover:grayscale-0">
+                    </div>
+                    <h4 class="font-header font-bold text-lg uppercase">Purbachal Sector 3</h4>
+                    <p class="text-xs text-gray-500 mb-4">5 Katha • Lake Facing</p>
+                    <p class="font-header font-bold text-brick-main">৳ 85 Lac / Katha</p>
+                </div>
+                <div class="bg-white p-6 border border-gray-200 hover:border-brick-main transition group cursor-pointer">
+                    <div class="h-40 bg-gray-200 mb-4 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=400" class="w-full h-full object-cover transition duration-500 group-hover:scale-110 grayscale group-hover:grayscale-0">
+                    </div>
+                    <h4 class="font-header font-bold text-lg uppercase">Bashundhara I Block</h4>
+                    <p class="text-xs text-gray-500 mb-4">3 Katha • South Facing</p>
+                    <p class="font-header font-bold text-brick-main">৳ 1.1 Cr / Katha</p>
+                </div>
+                <div class="bg-white p-6 border border-gray-200 hover:border-brick-main transition group cursor-pointer">
+                    <div class="h-40 bg-gray-200 mb-4 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=400" class="w-full h-full object-cover transition duration-500 group-hover:scale-110 grayscale group-hover:grayscale-0">
+                    </div>
+                    <h4 class="font-header font-bold text-lg uppercase">Jolshiri Abashon</h4>
+                    <p class="text-xs text-gray-500 mb-4">5 Katha • Corner Plot</p>
+                    <p class="font-header font-bold text-brick-main">৳ 60 Lac / Katha</p>
+                </div>
+                <div class="bg-white p-6 border border-gray-200 hover:border-brick-main transition group cursor-pointer">
+                    <div class="h-40 bg-gray-200 mb-4 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=400" class="w-full h-full object-cover transition duration-500 group-hover:scale-110 grayscale group-hover:grayscale-0">
+                    </div>
+                    <h4 class="font-header font-bold text-lg uppercase">Uttara 3rd Phase</h4>
+                    <p class="text-xs text-gray-500 mb-4">3.5 Katha • Ready</p>
+                    <p class="font-header font-bold text-brick-main">৳ 90 Lac / Katha</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-concrete-dark text-white text-center">
+        <div class="max-w-[1000px] mx-auto">
+            <h2 class="font-header font-bold text-3xl uppercase mb-8">Purbachal Sector Map</h2>
+            <div class="relative w-full h-[500px] border-2 border-white/20 bg-gray-800 overflow-hidden group cursor-crosshair">
+                <div class="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/blueprint.png')]"></div>
+                
+                <div class="absolute top-1/3 left-1/4 w-4 h-4 bg-brick-main rounded-full animate-ping"></div>
+                <div class="absolute top-1/3 left-1/4 w-4 h-4 bg-brick-main rounded-full border-2 border-white">
+                    <div class="absolute left-6 -top-2 bg-white text-concrete-black text-xs font-bold px-2 py-1 w-32 hidden group-hover:block">Sector 4 Available</div>
+                </div>
+
+                <div class="absolute bottom-1/3 right-1/3 w-4 h-4 bg-green-500 rounded-full border-2 border-white">
+                    <div class="absolute right-6 -top-2 bg-white text-concrete-black text-xs font-bold px-2 py-1 w-32 hidden group-hover:block">Sector 21 Landshare</div>
+                </div>
+                
+                <p class="absolute bottom-4 left-4 text-xs font-header uppercase tracking-widest text-gray-400">Interactive Map Preview</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-white">
+        <div class="max-w-[1200px] mx-auto grid md:grid-cols-2 gap-16 items-center">
+            <div class="order-2 md:order-1">
+                <i class="fa-solid fa-file-contract text-5xl text-brick-main mb-6"></i>
+                <h2 class="font-header font-bold text-3xl text-concrete-black uppercase mb-6">Paperwork First. <br>Payment Later.</h2>
+                <p class="text-gray-600 leading-relaxed mb-8">
+                    Land in Dhaka is high-risk if not verified properly. We do not touch a plot unless it passes our 4-Step Legal Audit.
+                </p>
+                <div class="grid grid-cols-2 gap-6 font-header text-sm font-bold text-concrete-dark uppercase tracking-wide">
+                    <div class="flex items-center gap-3"><i class="fa-solid fa-stamp text-gray-400"></i> CS/SA/RS/BS Records</div>
+                    <div class="flex items-center gap-3"><i class="fa-solid fa-stamp text-gray-400"></i> Mutation (Namjari)</div>
+                    <div class="flex items-center gap-3"><i class="fa-solid fa-stamp text-gray-400"></i> Ground Rent (Khajna)</div>
+                    <div class="flex items-center gap-3"><i class="fa-solid fa-stamp text-gray-400"></i> NEC (Non-Encumbrance)</div>
+                </div>
+            </div>
+            <div class="order-1 md:order-2 bg-concrete-light p-8 border-l-4 border-brick-main">
+                <h4 class="font-header font-bold text-xl uppercase mb-4">Request Legal Review</h4>
+                <p class="text-sm text-gray-500 mb-6">Have a plot in mind? Let our lawyers verify the documents for you.</p>
+                <form class="space-y-4">
+                    <input type="text" placeholder="Plot Location / Dag No" class="w-full bg-white border border-gray-200 p-3 font-header text-sm uppercase focus:border-brick-main outline-none">
+                    <input type="text" placeholder="Your Phone Number" class="w-full bg-white border border-gray-200 p-3 font-header text-sm uppercase focus:border-brick-main outline-none">
+                    <button class="w-full bg-concrete-black text-white py-3 font-header font-bold uppercase text-xs hover:bg-brick-main transition">Get Quote</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-concrete-light border-t border-gray-200">
+        <div class="max-w-[1200px] mx-auto text-center">
+            <h2 class="font-header font-bold text-3xl text-concrete-black uppercase mb-16">The Landshare Roadmap</h2>
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="relative">
+                    <div class="w-16 h-16 bg-white border-2 border-brick-main rounded-full flex items-center justify-center text-brick-main font-bold text-2xl mx-auto mb-6 z-10 relative">1</div>
+                    <div class="hidden md:block absolute top-8 left-1/2 w-full h-0.5 bg-gray-300 -z-0"></div>
+                    <h4 class="font-header font-bold uppercase">Form Group</h4>
+                    <p class="text-xs text-gray-500 mt-2">12-20 Members join.</p>
+                </div>
+                <div class="relative">
+                    <div class="w-16 h-16 bg-white border-2 border-concrete-dark rounded-full flex items-center justify-center text-concrete-dark font-bold text-2xl mx-auto mb-6 z-10 relative">2</div>
+                    <div class="hidden md:block absolute top-8 left-1/2 w-full h-0.5 bg-gray-300 -z-0"></div>
+                    <h4 class="font-header font-bold uppercase">Buy Land</h4>
+                    <p class="text-xs text-gray-500 mt-2">Registration in your name.</p>
+                </div>
+                <div class="relative">
+                    <div class="w-16 h-16 bg-white border-2 border-concrete-dark rounded-full flex items-center justify-center text-concrete-dark font-bold text-2xl mx-auto mb-6 z-10 relative">3</div>
+                    <div class="hidden md:block absolute top-8 left-1/2 w-full h-0.5 bg-gray-300 -z-0"></div>
+                    <h4 class="font-header font-bold uppercase">Construct</h4>
+                    <p class="text-xs text-gray-500 mt-2">Monthly installments.</p>
+                </div>
+                <div class="relative">
+                    <div class="w-16 h-16 bg-brick-main border-2 border-brick-main rounded-full flex items-center justify-center text-white font-bold text-2xl mx-auto mb-6 z-10 relative">4</div>
+                    <h4 class="font-header font-bold uppercase">Handover</h4>
+                    <p class="text-xs text-gray-500 mt-2">Move in or Rent out.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-white">
+        <div class="max-w-[800px] mx-auto">
+            <h2 class="font-header font-bold text-3xl text-concrete-black uppercase mb-10 text-center">Land FAQ</h2>
+            <div class="space-y-4">
+                <details class="group bg-gray-50 p-6 border border-gray-200 cursor-pointer">
+                    <summary class="flex justify-between items-center font-header font-bold uppercase text-sm text-concrete-dark list-none">
+                        <span>Is the land registered to Brick & Beam?</span>
+                        <i class="fa-solid fa-plus text-brick-main group-open:rotate-45 transition"></i>
+                    </summary>
+                    <p class="text-sm text-gray-600 mt-4 leading-relaxed font-body">No. The land is registered directly in the names of the group members proportionate to their share. We act as the Project Management Consultant (PMC).</p>
+                </details>
+                <details class="group bg-gray-50 p-6 border border-gray-200 cursor-pointer">
+                    <summary class="flex justify-between items-center font-header font-bold uppercase text-sm text-concrete-dark list-none">
+                        <span>What if a member stops paying?</span>
+                        <i class="fa-solid fa-plus text-brick-main group-open:rotate-45 transition"></i>
+                    </summary>
+                    <p class="text-sm text-gray-600 mt-4 leading-relaxed font-body">Our legal agreement has a strict clause. If a member defaults for 3 consecutive months, their share is sold to a new member, and they are refunded after deducting a service fee.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-6 bg-concrete-black text-white text-center">
+        <div class="max-w-[600px] mx-auto">
+            <h2 class="font-header font-bold text-3xl uppercase mb-4">Don't Miss the Next Group</h2>
+            <p class="text-gray-400 mb-8 text-sm">Landshare groups fill up in days. Join the waiting list to get notified first.</p>
+            <div class="flex">
+                <input type="email" placeholder="EMAIL ADDRESS" class="w-full bg-white/10 border-none p-4 text-white font-header tracking-wide focus:ring-2 focus:ring-brick-main outline-none">
+                <button class="bg-brick-main px-8 font-header font-bold uppercase tracking-widest text-xs hover:bg-white hover:text-brick-main transition">Join List</button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-concrete-black text-white pt-20 pb-10 border-t border-gray-800">
+        <div class="max-w-[1400px] mx-auto px-6 grid md:grid-cols-4 gap-12 mb-16 border-b border-gray-800 pb-12">
+            <div>
+                <a href="#" class="font-header font-bold text-2xl uppercase tracking-tighter block mb-6">Brick<span class="text-brick-main">&</span>Beam</a>
+                <p class="text-gray-500 text-sm leading-relaxed mb-6">Redefining Real Estate in Bangladesh with integrity, transparency, and solid architectural principles.</p>
+            </div>
+            <div>
+                <h4 class="font-header font-bold text-lg uppercase mb-6 text-gray-300">Navigate</h4>
+                <ul class="space-y-3 font-header text-sm tracking-wide text-gray-500">
+                    <li><a href="listings.html" class="hover:text-white transition">Buy Property</a></li>
+                    <li><a href="sell.html" class="hover:text-white transition">Sell Property</a></li>
+                    <li><a href="land.html" class="text-white transition">Landshare</a></li>
+                    <li><a href="projects.html" class="hover:text-white transition">New Projects</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-header font-bold text-lg uppercase mb-6 text-gray-300">Company</h4>
+                <ul class="space-y-3 font-header text-sm tracking-wide text-gray-500">
+                    <li><a href="#" class="hover:text-white transition">About Us</a></li>
+                    <li><a href="#" class="hover:text-white transition">Careers</a></li>
+                    <li><a href="#" class="hover:text-white transition">Privacy Policy</a></li>
+                    <li><a href="#" class="hover:text-white transition">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-header font-bold text-lg uppercase mb-6 text-gray-300">Contact</h4>
+                <ul class="space-y-4 text-sm text-gray-500">
+                    <li class="flex items-start gap-3"><i class="fa-solid fa-location-dot mt-1 text-brick-main"></i> Level 5, Brick Tower, Gulshan 1, Dhaka-1212</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-phone text-brick-main"></i> +880 1711 555 666</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-envelope text-brick-main"></i> info@brickandbeam.bd</li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-[1400px] mx-auto px-6 text-center text-gray-600 text-xs font-header uppercase tracking-widest">
+            <p>&copy; 2026 Brick & Beam Real Estate. Built for strength.</p>
+        </div>
+    </footer>
+
+    <script>
+        const observerOptions = { threshold: 0.5 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const bar = entry.target;
+                    const width = bar.getAttribute('data-width');
+                    bar.style.width = width;
+                    
+                    // Animate the text counter if needed (simplified here)
+                    const parent = bar.parentElement.parentElement;
+                    const counter = parent.querySelector('.count-display');
+                    if(counter) counter.innerText = width;
+                    
+                    observer.unobserve(bar); // Run once
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.progress-bar').forEach(bar => {
+            observer.observe(bar);
+        });
+    </script>
+
+</body>
+</html>

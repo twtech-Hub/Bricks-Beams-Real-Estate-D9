@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market Insights | Brick & Beam</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brick: {
+                            light: '#fdba74',
+                            main: '#c2410c',
+                            dark: '#7c2d12',
+                        },
+                        concrete: {
+                            light: '#f8fafc',
+                            medium: '#cbd5e1',
+                            dark: '#334155',
+                            black: '#0f172a'
+                        }
+                    },
+                    fontFamily: {
+                        header: ['"Oswald"', 'sans-serif'],
+                        body: ['"Open Sans"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: none;
+        }
+        /* Line Clamp for excerpts */
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="bg-concrete-light text-concrete-dark font-body antialiased">
+
+    <nav id="navbar" class="sticky top-0 z-50 bg-white shadow-lg transition-all duration-300">
+        <div class="max-w-[1400px] mx-auto px-6 h-20 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 group">
+                <div class="h-10 w-10 bg-brick-main text-white flex items-center justify-center font-header font-bold text-xl border-2 border-brick-dark group-hover:bg-concrete-black transition">B</div>
+                <div class="flex flex-col">
+                    <span class="font-header font-bold text-2xl text-concrete-black uppercase leading-none tracking-tighter">Brick<span class="text-brick-main">&</span>Beam</span>
+                    <span class="text-[10px] uppercase tracking-[0.3em] text-gray-400 font-bold">Real Estate</span>
+                </div>
+            </a>
+            <ul class="hidden xl:flex items-center gap-8 font-header font-medium text-sm tracking-widest uppercase text-concrete-dark">
+                <li><a href="index.html" class="hover:text-brick-main transition">Home</a></li>
+                <li><a href="listings.html" class="hover:text-brick-main transition">Buy</a></li>
+                <li><a href="project_details.html" class="hover:text-brick-main transition">Projects</a></li>
+                <li><a href="land.html" class="hover:text-brick-main transition">Land</a></li>
+                <li><a href="sell.html" class="hover:text-brick-main transition">Sell</a></li>
+                <li><a href="interior.html" class="hover:text-brick-main transition">Interior</a></li>
+                <li><a href="blog.html" class="text-brick-main border-b-2 border-brick-main pb-1">Insights</a></li>
+                <li><a href="contact.html" class="hover:text-brick-main transition">Contact</a></li>
+            </ul>
+            <div class="flex items-center gap-4">
+                <a href="contact.html" class="hidden md:inline-block bg-concrete-black text-white px-6 py-2 font-header font-bold uppercase tracking-wider text-xs border border-transparent hover:bg-white hover:text-concrete-black hover:border-concrete-black transition">Book Viewing</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="bg-concrete-black py-20 px-6 border-b-4 border-brick-main">
+        <div class="max-w-[1400px] mx-auto text-center">
+            <span class="text-brick-main font-header font-bold uppercase tracking-[0.3em] text-sm">The Brick Journal</span>
+            <h1 class="font-header font-bold text-4xl md:text-6xl text-white uppercase mt-4 mb-6">Market Intelligence</h1>
+            <p class="text-gray-400 max-w-2xl mx-auto font-light text-lg">
+                Analysis on Dhaka's property trends, construction costs, and legal updates. Read before you invest.
+            </p>
+        </div>
+    </header>
+
+    <section class="max-w-[1400px] mx-auto px-6 -mt-12 relative z-10">
+        <div class="bg-white shadow-2xl flex flex-col md:flex-row h-auto md:h-[450px] group cursor-pointer overflow-hidden">
+            <div class="md:w-3/5 relative overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1599577533038-a9243725b741?q=80&w=1200" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                <div class="absolute top-4 left-4 bg-brick-main text-white px-4 py-1 font-header font-bold uppercase text-xs tracking-widest">Trending Now</div>
+            </div>
+            <div class="md:w-2/5 p-8 md:p-12 flex flex-col justify-center bg-white border-l border-gray-100 relative">
+                <div class="absolute top-0 right-0 w-24 h-24 bg-concrete-light -z-0 rounded-bl-full"></div>
+                <div class="flex items-center gap-3 text-xs text-gray-400 font-bold uppercase tracking-widest mb-4 z-10">
+                    <span><i class="fa-solid fa-calendar mr-1"></i> Oct 28, 2025</span>
+                    <span>•</span>
+                    <span><i class="fa-solid fa-clock mr-1"></i> 5 Min Read</span>
+                </div>
+                <h2 class="font-header font-bold text-3xl text-concrete-black uppercase mb-4 leading-tight group-hover:text-brick-main transition z-10">
+                    Metro Rail & Property Prices: The 1km Radius Effect
+                </h2>
+                <p class="text-gray-600 leading-relaxed mb-8 z-10">
+                    Properties within walking distance of Dhaka Metro stations have seen a 25% price surge in the last 12 months. Is it too late to invest in Mirpur and Uttara?
+                </p>
+                <span class="text-xs font-header font-bold uppercase tracking-widest text-concrete-black border-b-2 border-concrete-black pb-1 self-start group-hover:border-brick-main transition z-10">Read Full Story</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="pt-20 pb-10 px-6 bg-concrete-light">
+        <div class="max-w-[1400px] mx-auto flex flex-col md:flex-row justify-between items-center gap-6 border-b border-gray-300 pb-6">
+            <div class="flex flex-wrap gap-4" id="categoryFilters">
+                <button onclick="filterPosts('all')" class="filter-btn active text-brick-main border-b-2 border-brick-main font-header font-bold uppercase text-sm tracking-wide px-2 pb-1 transition">All Posts</button>
+                <button onclick="filterPosts('market')" class="filter-btn text-gray-500 hover:text-concrete-black font-header font-bold uppercase text-sm tracking-wide px-2 pb-1 transition border-b-2 border-transparent hover:border-concrete-black">Market Trends</button>
+                <button onclick="filterPosts('legal')" class="filter-btn text-gray-500 hover:text-concrete-black font-header font-bold uppercase text-sm tracking-wide px-2 pb-1 transition border-b-2 border-transparent hover:border-concrete-black">Legal Advice</button>
+                <button onclick="filterPosts('construction')" class="filter-btn text-gray-500 hover:text-concrete-black font-header font-bold uppercase text-sm tracking-wide px-2 pb-1 transition border-b-2 border-transparent hover:border-concrete-black">Construction</button>
+                <button onclick="filterPosts('interior')" class="filter-btn text-gray-500 hover:text-concrete-black font-header font-bold uppercase text-sm tracking-wide px-2 pb-1 transition border-b-2 border-transparent hover:border-concrete-black">Interior</button>
+            </div>
+            
+            <div class="relative w-full md:w-64">
+                <input type="text" id="searchInput" onkeyup="searchPosts()" placeholder="Search Topics..." class="w-full bg-white border border-gray-300 px-4 py-2 font-header text-sm uppercase focus:outline-none focus:border-brick-main">
+                <i class="fa-solid fa-magnifying-glass absolute right-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+            </div>
+        </div>
+    </section>
+
+    <section class="pb-24 px-6 bg-concrete-light">
+        <div class="max-w-[1400px] mx-auto grid lg:grid-cols-3 gap-12">
+            
+            <div class="lg:col-span-2 grid md:grid-cols-2 gap-8" id="postsContainer">
+                
+                <article class="bg-white shadow-sm border border-gray-200 group post-card" data-category="market">
+                    <div class="h-56 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=600" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                        <div class="absolute bottom-0 left-0 bg-concrete-black text-white px-3 py-1 font-header text-xs uppercase font-bold">Market Trends</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-header font-bold text-xl uppercase mb-3 group-hover:text-brick-main transition line-clamp-2">Purbachal vs. Jolshiri: Where should you buy land in 2026?</h3>
+                        <p class="text-sm text-gray-500 mb-4 line-clamp-2">A detailed comparison of price appreciation, connectivity, and development speed between the two giants.</p>
+                        <a href="#" class="text-xs font-bold uppercase tracking-widest text-concrete-black border-b border-gray-300 pb-1 group-hover:border-brick-main transition">Read More</a>
+                    </div>
+                </article>
+
+                <article class="bg-white shadow-sm border border-gray-200 group post-card" data-category="construction">
+                    <div class="h-56 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1531835551805-16d864c8d311?q=80&w=600" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                        <div class="absolute bottom-0 left-0 bg-concrete-black text-white px-3 py-1 font-header text-xs uppercase font-bold">Construction</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-header font-bold text-xl uppercase mb-3 group-hover:text-brick-main transition line-clamp-2">Rod & Cement Price Update: Q1 2026</h3>
+                        <p class="text-sm text-gray-500 mb-4 line-clamp-2">Construction material costs have stabilized. Here is the breakdown per square foot for building in Dhaka.</p>
+                        <a href="#" class="text-xs font-bold uppercase tracking-widest text-concrete-black border-b border-gray-300 pb-1 group-hover:border-brick-main transition">Read More</a>
+                    </div>
+                </article>
+
+                <article class="bg-white shadow-sm border border-gray-200 group post-card" data-category="legal">
+                    <div class="h-56 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?q=80&w=600" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                        <div class="absolute bottom-0 left-0 bg-concrete-black text-white px-3 py-1 font-header text-xs uppercase font-bold">Legal</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-header font-bold text-xl uppercase mb-3 group-hover:text-brick-main transition line-clamp-2">The New DAP Guidelines: Building Height Restrictions</h3>
+                        <p class="text-sm text-gray-500 mb-4 line-clamp-2">How the Detailed Area Plan affects FAR (Floor Area Ratio) in Dhanmondi and Gulshan.</p>
+                        <a href="#" class="text-xs font-bold uppercase tracking-widest text-concrete-black border-b border-gray-300 pb-1 group-hover:border-brick-main transition">Read More</a>
+                    </div>
+                </article>
+
+                <article class="bg-white shadow-sm border border-gray-200 group post-card" data-category="interior">
+                    <div class="h-56 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=600" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                        <div class="absolute bottom-0 left-0 bg-concrete-black text-white px-3 py-1 font-header text-xs uppercase font-bold">Interior</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-header font-bold text-xl uppercase mb-3 group-hover:text-brick-main transition line-clamp-2">5 Ways to Maximize Space in a 1,200 sft Apartment</h3>
+                        <p class="text-sm text-gray-500 mb-4 line-clamp-2">Smart storage solutions and open-plan layouts that make small flats feel like penthouses.</p>
+                        <a href="#" class="text-xs font-bold uppercase tracking-widest text-concrete-black border-b border-gray-300 pb-1 group-hover:border-brick-main transition">Read More</a>
+                    </div>
+                </article>
+
+                <article class="bg-white shadow-sm border border-gray-200 group post-card" data-category="market">
+                    <div class="h-56 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=600" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                        <div class="absolute bottom-0 left-0 bg-concrete-black text-white px-3 py-1 font-header text-xs uppercase font-bold">Market Trends</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-header font-bold text-xl uppercase mb-3 group-hover:text-brick-main transition line-clamp-2">Commercial Real Estate: Is Tejgaon the new Motijheel?</h3>
+                        <p class="text-sm text-gray-500 mb-4 line-clamp-2">Corporate HQs are shifting. Analyzing rental yields in Tejgaon Industrial Area.</p>
+                        <a href="#" class="text-xs font-bold uppercase tracking-widest text-concrete-black border-b border-gray-300 pb-1 group-hover:border-brick-main transition">Read More</a>
+                    </div>
+                </article>
+
+                <article class="bg-white shadow-sm border border-gray-200 group post-card" data-category="legal">
+                    <div class="h-56 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?q=80&w=600" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                        <div class="absolute bottom-0 left-0 bg-concrete-black text-white px-3 py-1 font-header text-xs uppercase font-bold">Legal</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-header font-bold text-xl uppercase mb-3 group-hover:text-brick-main transition line-clamp-2">Power of Attorney (POA): Risks & Rules</h3>
+                        <p class="text-sm text-gray-500 mb-4 line-clamp-2">Everything Landowners need to know before signing a POA with a developer.</p>
+                        <a href="#" class="text-xs font-bold uppercase tracking-widest text-concrete-black border-b border-gray-300 pb-1 group-hover:border-brick-main transition">Read More</a>
+                    </div>
+                </article>
+
+            </div>
+
+            <aside class="lg:col-span-1 space-y-12 h-fit lg:sticky lg:top-24">
+                
+                <div class="bg-white p-8 border border-gray-200 text-center">
+                    <div class="w-20 h-20 bg-concrete-black text-white flex items-center justify-center font-header font-bold text-3xl mx-auto mb-4 border-4 border-brick-main">B</div>
+                    <h4 class="font-header font-bold text-lg uppercase mb-2">Brick & Beam</h4>
+                    <p class="text-xs text-gray-500 leading-relaxed mb-6">We provide data-driven insights to help you navigate Dhaka's complex real estate landscape.</p>
+                    <div class="flex justify-center gap-4 text-gray-400">
+                        <a href="#" class="hover:text-brick-main transition"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="hover:text-brick-main transition"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#" class="hover:text-brick-main transition"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-header font-bold text-lg uppercase border-l-4 border-brick-main pl-3 mb-6">Trending Topics</h4>
+                    <ul class="space-y-4">
+                        <li class="flex gap-4 group cursor-pointer">
+                            <span class="text-4xl font-header font-bold text-gray-200 group-hover:text-brick-main transition">01</span>
+                            <div>
+                                <h5 class="font-header font-bold text-sm uppercase leading-tight group-hover:text-brick-main transition">Purbachal Plot Registration</h5>
+                                <span class="text-xs text-gray-400">Legal • 2k Views</span>
+                            </div>
+                        </li>
+                        <li class="flex gap-4 group cursor-pointer">
+                            <span class="text-4xl font-header font-bold text-gray-200 group-hover:text-brick-main transition">02</span>
+                            <div>
+                                <h5 class="font-header font-bold text-sm uppercase leading-tight group-hover:text-brick-main transition">Cost of Tiles in 2026</h5>
+                                <span class="text-xs text-gray-400">Interior • 1.5k Views</span>
+                            </div>
+                        </li>
+                        <li class="flex gap-4 group cursor-pointer">
+                            <span class="text-4xl font-header font-bold text-gray-200 group-hover:text-brick-main transition">03</span>
+                            <div>
+                                <h5 class="font-header font-bold text-sm uppercase leading-tight group-hover:text-brick-main transition">Apartment vs. Land Investment</h5>
+                                <span class="text-xs text-gray-400">Market • 1.2k Views</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-concrete-black text-white p-8 relative overflow-hidden">
+                    <div class="absolute -top-6 -right-6 w-20 h-20 bg-brick-main rounded-full opacity-50"></div>
+                    <h4 class="font-header font-bold text-lg uppercase mb-2 relative z-10">Weekly Briefing</h4>
+                    <p class="text-xs text-gray-400 mb-6 relative z-10">Get market updates delivered to your inbox every Friday.</p>
+                    <form class="relative z-10 space-y-3">
+                        <input type="email" placeholder="Your Email" class="w-full bg-white/10 border border-gray-700 p-3 text-xs font-header text-white focus:border-brick-main outline-none">
+                        <button class="w-full bg-brick-main py-3 font-header font-bold uppercase text-xs hover:bg-white hover:text-concrete-black transition">Subscribe</button>
+                    </form>
+                </div>
+
+                <div>
+                    <h4 class="font-header font-bold text-lg uppercase border-l-4 border-brick-main pl-3 mb-6">Tags</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <a href="#" class="px-3 py-1 bg-white border border-gray-200 text-xs font-bold text-gray-500 uppercase hover:bg-concrete-black hover:text-white transition">#DhakaMetro</a>
+                        <a href="#" class="px-3 py-1 bg-white border border-gray-200 text-xs font-bold text-gray-500 uppercase hover:bg-concrete-black hover:text-white transition">#InteriorDesign</a>
+                        <a href="#" class="px-3 py-1 bg-white border border-gray-200 text-xs font-bold text-gray-500 uppercase hover:bg-concrete-black hover:text-white transition">#RAJUK</a>
+                        <a href="#" class="px-3 py-1 bg-white border border-gray-200 text-xs font-bold text-gray-500 uppercase hover:bg-concrete-black hover:text-white transition">#HomeLoan</a>
+                        <a href="#" class="px-3 py-1 bg-white border border-gray-200 text-xs font-bold text-gray-500 uppercase hover:bg-concrete-black hover:text-white transition">#RealEstate</a>
+                    </div>
+                </div>
+
+            </aside>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-white border-t border-gray-200">
+        <div class="max-w-[1400px] mx-auto text-center">
+            <h2 class="font-header font-bold text-3xl text-concrete-black uppercase mb-12">Market Watch</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="aspect-video bg-black relative group cursor-pointer overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?q=80&w=800" class="w-full h-full object-cover opacity-60 group-hover:scale-105 transition duration-500">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="w-16 h-16 rounded-full border-2 border-white flex items-center justify-center text-white text-2xl group-hover:bg-brick-main group-hover:border-brick-main transition"><i class="fa-solid fa-play ml-1"></i></div>
+                    </div>
+                    <div class="absolute bottom-6 left-6 text-left">
+                        <span class="bg-brick-main text-white px-2 py-1 text-[10px] font-bold uppercase mb-2 inline-block">Episode 24</span>
+                        <h3 class="font-header font-bold text-xl text-white uppercase">Is the Bubble Bursting?</h3>
+                    </div>
+                </div>
+                <div class="aspect-video bg-black relative group cursor-pointer overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=800" class="w-full h-full object-cover opacity-60 group-hover:scale-105 transition duration-500">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="w-16 h-16 rounded-full border-2 border-white flex items-center justify-center text-white text-2xl group-hover:bg-brick-main group-hover:border-brick-main transition"><i class="fa-solid fa-play ml-1"></i></div>
+                    </div>
+                    <div class="absolute bottom-6 left-6 text-left">
+                        <span class="bg-brick-main text-white px-2 py-1 text-[10px] font-bold uppercase mb-2 inline-block">Episode 23</span>
+                        <h3 class="font-header font-bold text-xl text-white uppercase">Construction Site Tour</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-concrete-black text-white pt-20 pb-10 border-t border-gray-800">
+        <div class="max-w-[1400px] mx-auto px-6 grid md:grid-cols-4 gap-12 mb-16 border-b border-gray-800 pb-12">
+            <div>
+                <a href="#" class="font-header font-bold text-2xl uppercase tracking-tighter block mb-6">Brick<span class="text-brick-main">&</span>Beam</a>
+                <p class="text-gray-500 text-sm leading-relaxed mb-6">Redefining Real Estate in Bangladesh with integrity, transparency, and solid architectural principles.</p>
+            </div>
+            <div>
+                <h4 class="font-header font-bold text-lg uppercase mb-6 text-gray-300">Navigate</h4>
+                <ul class="space-y-3 font-header text-sm tracking-wide text-gray-500">
+                    <li><a href="listings.html" class="hover:text-white transition">Buy Property</a></li>
+                    <li><a href="sell.html" class="hover:text-white transition">Sell Property</a></li>
+                    <li><a href="land.html" class="hover:text-white transition">Landshare</a></li>
+                    <li><a href="blog.html" class="text-white transition">Insights</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-header font-bold text-lg uppercase mb-6 text-gray-300">Company</h4>
+                <ul class="space-y-3 font-header text-sm tracking-wide text-gray-500">
+                    <li><a href="#" class="hover:text-white transition">About Us</a></li>
+                    <li><a href="#" class="hover:text-white transition">Careers</a></li>
+                    <li><a href="#" class="hover:text-white transition">Privacy Policy</a></li>
+                    <li><a href="#" class="hover:text-white transition">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-header font-bold text-lg uppercase mb-6 text-gray-300">Contact</h4>
+                <ul class="space-y-4 text-sm text-gray-500">
+                    <li class="flex items-start gap-3"><i class="fa-solid fa-location-dot mt-1 text-brick-main"></i> Level 5, Brick Tower, Gulshan 1, Dhaka-1212</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-phone text-brick-main"></i> +880 1711 555 666</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-envelope text-brick-main"></i> info@brickandbeam.bd</li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-[1400px] mx-auto px-6 text-center text-gray-600 text-xs font-header uppercase tracking-widest">
+            <p>&copy; 2026 Brick & Beam Real Estate. Built for strength.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Category Filter Logic
+        function filterPosts(category) {
+            const posts = document.querySelectorAll('.post-card');
+            const btns = document.querySelectorAll('.filter-btn');
+
+            // Update Buttons
+            btns.forEach(btn => {
+                if (btn.innerText.toLowerCase().includes(category) || (category === 'all' && btn.innerText === 'ALL POSTS')) {
+                    btn.classList.add('text-brick-main', 'border-brick-main');
+                    btn.classList.remove('text-gray-500', 'border-transparent', 'hover:border-concrete-black');
+                } else {
+                    btn.classList.remove('text-brick-main', 'border-brick-main');
+                    btn.classList.add('text-gray-500', 'border-transparent', 'hover:border-concrete-black');
+                }
+            });
+
+            // Filter Grid
+            posts.forEach(post => {
+                if (category === 'all' || post.getAttribute('data-category') === category) {
+                    post.style.display = 'block';
+                    // Trigger fade in
+                    post.style.opacity = '0';
+                    setTimeout(() => post.style.opacity = '1', 50);
+                } else {
+                    post.style.display = 'none';
+                }
+            });
+        }
+
+        // 2. Search Logic
+        function searchPosts() {
+            const input = document.getElementById('searchInput').value.toLowerCase();
+            const posts = document.querySelectorAll('.post-card');
+
+            posts.forEach(post => {
+                const title = post.querySelector('h3').innerText.toLowerCase();
+                const excerpt = post.querySelector('p').innerText.toLowerCase();
+
+                if (title.includes(input) || excerpt.includes(input)) {
+                    post.style.display = 'block';
+                } else {
+                    post.style.display = 'none';
+                }
+            });
+        }
+
+        // 3. Fade In Animation on Load
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.post-card').forEach(section => {
+            section.classList.add('fade-in-section');
+            observer.observe(section);
+        });
+    </script>
+
+</body>
+</html>

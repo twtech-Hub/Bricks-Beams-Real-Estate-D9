@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Brick & Beam</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brick: {
+                            light: '#fdba74',
+                            main: '#c2410c',
+                            dark: '#7c2d12',
+                        },
+                        concrete: {
+                            light: '#f8fafc',
+                            medium: '#cbd5e1',
+                            dark: '#334155',
+                            black: '#0f172a'
+                        }
+                    },
+                    fontFamily: {
+                        header: ['"Oswald"', 'sans-serif'],
+                        body: ['"Open Sans"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: none;
+        }
+        /* Custom Map Filter */
+        .map-grayscale {
+            filter: grayscale(100%) invert(90%) contrast(120%);
+        }
+        .time-slot.selected {
+            background-color: #c2410c;
+            color: white;
+            border-color: #c2410c;
+        }
+    </style>
+</head>
+<body class="bg-concrete-light text-concrete-dark font-body antialiased">
+
+    <nav id="navbar" class="sticky top-0 z-50 bg-white shadow-lg transition-all duration-300">
+        <div class="max-w-[1400px] mx-auto px-6 h-20 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 group">
+                <div class="h-10 w-10 bg-brick-main text-white flex items-center justify-center font-header font-bold text-xl border-2 border-brick-dark group-hover:bg-concrete-black transition">B</div>
+                <div class="flex flex-col">
+                    <span class="font-header font-bold text-2xl text-concrete-black uppercase leading-none tracking-tighter">Brick<span class="text-brick-main">&</span>Beam</span>
+                    <span class="text-[10px] uppercase tracking-[0.3em] text-gray-400 font-bold">Real Estate</span>
+                </div>
+            </a>
+            <ul class="hidden xl:flex items-center gap-8 font-header font-medium text-sm tracking-widest uppercase text-concrete-dark">
+                <li><a href="index.html" class="hover:text-brick-main transition">Home</a></li>
+                <li><a href="listings.html" class="hover:text-brick-main transition">Buy</a></li>
+                <li><a href="project_details.html" class="hover:text-brick-main transition">Projects</a></li>
+                <li><a href="land.html" class="hover:text-brick-main transition">Land</a></li>
+                <li><a href="sell.html" class="hover:text-brick-main transition">Sell</a></li>
+                <li><a href="interior.html" class="hover:text-brick-main transition">Interior</a></li>
+                <li><a href="contact.html" class="text-brick-main border-b-2 border-brick-main pb-1">Contact</a></li>
+            </ul>
+            <div class="flex items-center gap-4">
+                <a href="listings.html" class="hidden md:inline-block bg-concrete-black text-white px-6 py-2 font-header font-bold uppercase tracking-wider text-xs border border-transparent hover:bg-white hover:text-concrete-black hover:border-concrete-black transition">Find Property</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="bg-concrete-black py-24 px-6 text-center border-b-8 border-brick-main">
+        <h1 class="font-header font-bold text-5xl md:text-7xl text-white uppercase mb-6 tracking-tight">Let's Build <br><span class="text-brick-main">Something Solid.</span></h1>
+        <p class="text-gray-400 max-w-2xl mx-auto text-lg font-light">Whether you are buying your first home or developing a high-rise, our team of engineers and brokers is ready to assist.</p>
+    </header>
+
+    <section class="max-w-[1200px] mx-auto px-6 -mt-16 relative z-10 grid md:grid-cols-3 gap-8">
+        <div class="bg-white p-10 shadow-xl border-t-4 border-brick-main hover:-translate-y-2 transition duration-300 group">
+            <i class="fa-solid fa-phone text-3xl text-gray-300 mb-6 group-hover:text-brick-main transition"></i>
+            <h3 class="font-header font-bold text-2xl uppercase mb-2">Sales Hotline</h3>
+            <p class="text-sm text-gray-500 mb-4">For property inquiries & pricing.</p>
+            <p class="font-header font-bold text-xl text-concrete-black">+880 1711 555 666</p>
+            <p class="text-xs font-bold text-brick-main uppercase tracking-widest mt-2">Available 9am - 8pm</p>
+        </div>
+        <div class="bg-white p-10 shadow-xl border-t-4 border-concrete-dark hover:-translate-y-2 transition duration-300 group">
+            <i class="fa-solid fa-envelope text-3xl text-gray-300 mb-6 group-hover:text-concrete-dark transition"></i>
+            <h3 class="font-header font-bold text-2xl uppercase mb-2">Email Us</h3>
+            <p class="text-sm text-gray-500 mb-4">Send us your floor plans or deeds.</p>
+            <p class="font-header font-bold text-xl text-concrete-black">hello@brickandbeam.bd</p>
+            <p class="text-xs font-bold text-concrete-dark uppercase tracking-widest mt-2">Response in 24h</p>
+        </div>
+        <div class="bg-white p-10 shadow-xl border-t-4 border-brick-main hover:-translate-y-2 transition duration-300 group">
+            <i class="fa-solid fa-location-dot text-3xl text-gray-300 mb-6 group-hover:text-brick-main transition"></i>
+            <h3 class="font-header font-bold text-2xl uppercase mb-2">Head Office</h3>
+            <p class="text-sm text-gray-500 mb-4">Come for a coffee.</p>
+            <p class="font-header font-bold text-xl text-concrete-black">Gulshan Avenue, Dhaka</p>
+            <a href="#map" class="text-xs font-bold text-brick-main uppercase tracking-widest mt-2 block hover:underline">View on Map</a>
+        </div>
+    </section>
+
+    <section class="py-24 px-6" id="map">
+        <div class="max-w-[1400px] mx-auto bg-white shadow-2xl overflow-hidden flex flex-col lg:flex-row">
+            
+            <div class="lg:w-1/2 relative min-h-[500px] bg-concrete-dark">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3651.055660233478!2d90.4125!3d23.7956!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755c7a0f4b63879%3A0xa2e29367255d6b41!2sGulshan%201%2C%20Dhaka!5e0!3m2!1sen!2sbd!4v1600000000000!5m2!1sen!2sbd" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" class="map-grayscale opacity-60 hover:opacity-80 transition duration-500"></iframe>
+                
+                <div class="absolute bottom-8 left-8 bg-brick-main text-white p-6 shadow-lg max-w-xs">
+                    <h4 class="font-header font-bold text-lg uppercase mb-2">Brick Tower</h4>
+                    <p class="text-xs leading-relaxed opacity-90">Level 5, Plot 12, Road 103<br>Gulshan 2, Dhaka-1212</p>
+                </div>
+            </div>
+
+            <div class="lg:w-1/2 p-12 lg:p-16 relative">
+                <h3 class="font-header font-bold text-3xl text-concrete-black uppercase mb-8">Send a Message</h3>
+                
+                <div id="successMsg" class="hidden absolute inset-0 bg-white z-10 flex-col items-center justify-center text-center p-12">
+                    <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center text-green-600 text-4xl mb-6 animate-bounce">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <h4 class="font-header font-bold text-2xl uppercase mb-2">Message Received</h4>
+                    <p class="text-gray-500 mb-8">Our team has been notified. We will call you shortly.</p>
+                    <button onclick="location.reload()" class="border-b-2 border-brick-main text-brick-main font-header font-bold uppercase text-xs pb-1 hover:text-concrete-black hover:border-concrete-black transition">Send Another</button>
+                </div>
+
+                <form id="contactForm" onsubmit="return handleForm(event)" class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-400 uppercase mb-2">Full Name</label>
+                            <input type="text" required class="w-full bg-concrete-light border border-gray-200 p-4 font-header text-sm focus:border-brick-main focus:bg-white outline-none transition" placeholder="JAHID HASAN">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-400 uppercase mb-2">Phone Number</label>
+                            <input type="text" required class="w-full bg-concrete-light border border-gray-200 p-4 font-header text-sm focus:border-brick-main focus:bg-white outline-none transition" placeholder="017...">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-xs font-bold text-gray-400 uppercase mb-2">I am interested in</label>
+                        <select class="w-full bg-concrete-light border border-gray-200 p-4 font-header text-sm focus:border-brick-main focus:bg-white outline-none transition text-gray-600">
+                            <option>Buying Property</option>
+                            <option>Selling Property</option>
+                            <option>Landshare Investment</option>
+                            <option>Interior Design</option>
+                            <option>Legal Service</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-gray-400 uppercase mb-2">Message</label>
+                        <textarea rows="4" required class="w-full bg-concrete-light border border-gray-200 p-4 font-header text-sm focus:border-brick-main focus:bg-white outline-none transition" placeholder="Tell us about your requirements..."></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full bg-concrete-black text-white py-4 font-header font-bold uppercase tracking-widest text-xs hover:bg-brick-main transition">Submit Request</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-concrete-light border-y border-gray-200">
+        <div class="max-w-[1000px] mx-auto text-center">
+            <h2 class="font-header font-bold text-3xl text-concrete-black uppercase mb-4">Book a Site Visit</h2>
+            <p class="text-gray-500 mb-12">Select a time slot to visit our Gulshan Sales Center or a Project Site.</p>
+            
+            <div class="bg-white p-8 shadow-sm border border-gray-200 rounded-lg">
+                <div class="flex justify-between mb-8 overflow-x-auto pb-4 gap-4">
+                    <button class="flex-1 min-w-[100px] p-4 border border-brick-main bg-brick-main text-white rounded text-center">
+                        <span class="block text-xs uppercase font-bold opacity-70">Today</span>
+                        <span class="block font-header font-bold text-xl">OCT 28</span>
+                    </button>
+                    <button class="flex-1 min-w-[100px] p-4 border border-gray-200 hover:border-brick-main rounded text-center text-gray-400 hover:text-concrete-black transition">
+                        <span class="block text-xs uppercase font-bold opacity-70">Tomorrow</span>
+                        <span class="block font-header font-bold text-xl">OCT 29</span>
+                    </button>
+                    <button class="flex-1 min-w-[100px] p-4 border border-gray-200 hover:border-brick-main rounded text-center text-gray-400 hover:text-concrete-black transition">
+                        <span class="block text-xs uppercase font-bold opacity-70">Wednesday</span>
+                        <span class="block font-header font-bold text-xl">OCT 30</span>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                    <button class="time-slot p-3 border border-gray-200 font-header font-bold text-sm text-gray-600 hover:border-brick-main transition" onclick="selectTime(this)">10:00 AM</button>
+                    <button class="time-slot p-3 border border-gray-200 font-header font-bold text-sm text-gray-600 hover:border-brick-main transition" onclick="selectTime(this)">11:30 AM</button>
+                    <button class="time-slot p-3 border border-gray-200 font-header font-bold text-sm text-gray-600 hover:border-brick-main transition" onclick="selectTime(this)">02:00 PM</button>
+                    <button class="time-slot p-3 border border-gray-200 font-header font-bold text-sm text-gray-600 hover:border-brick-main transition" onclick="selectTime(this)">04:30 PM</button>
+                    <button class="time-slot p-3 border border-gray-200 font-header font-bold text-sm text-gray-600 hover:border-brick-main transition" onclick="selectTime(this)">05:00 PM</button>
+                    <button class="time-slot p-3 border border-gray-200 font-header font-bold text-sm text-gray-600 hover:border-brick-main transition" onclick="selectTime(this)">06:00 PM</button>
+                    <button class="p-3 bg-gray-100 border border-transparent font-header font-bold text-sm text-gray-300 cursor-not-allowed decoration-line-through">07:00 PM</button>
+                    <button class="time-slot p-3 border border-gray-200 font-header font-bold text-sm text-gray-600 hover:border-brick-main transition" onclick="selectTime(this)">08:00 PM</button>
+                </div>
+
+                <div id="bookingConfirmation" class="hidden bg-green-50 text-green-800 p-4 text-sm font-bold uppercase tracking-widest border border-green-200">
+                    <i class="fa-solid fa-calendar-check mr-2"></i> Slot Selected: <span id="selectedTimeDisplay"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-white">
+        <div class="max-w-[800px] mx-auto">
+            <h2 class="font-header font-bold text-3xl text-concrete-black uppercase mb-10 text-center">Common Questions</h2>
+            <div class="space-y-4">
+                <details class="group bg-concrete-light p-6 border-l-4 border-transparent hover:border-brick-main transition cursor-pointer">
+                    <summary class="flex justify-between items-center font-header font-bold uppercase text-sm text-concrete-dark list-none">
+                        <span>Do you charge for site visits?</span>
+                        <i class="fa-solid fa-chevron-down text-gray-400 group-open:rotate-180 transition"></i>
+                    </summary>
+                    <p class="text-sm text-gray-600 mt-4 leading-relaxed font-body">No, all site visits within Dhaka city are complimentary. We provide transportation from our Gulshan office if needed.</p>
+                </details>
+                <details class="group bg-concrete-light p-6 border-l-4 border-transparent hover:border-brick-main transition cursor-pointer">
+                    <summary class="flex justify-between items-center font-header font-bold uppercase text-sm text-concrete-dark list-none">
+                        <span>Are you open on Fridays?</span>
+                        <i class="fa-solid fa-chevron-down text-gray-400 group-open:rotate-180 transition"></i>
+                    </summary>
+                    <p class="text-sm text-gray-600 mt-4 leading-relaxed font-body">Our sales office is open on Fridays from 3 PM to 8 PM by appointment only. Construction sites are closed.</p>
+                </details>
+                <details class="group bg-concrete-light p-6 border-l-4 border-transparent hover:border-brick-main transition cursor-pointer">
+                    <summary class="flex justify-between items-center font-header font-bold uppercase text-sm text-concrete-dark list-none">
+                        <span>How do I complain about an agent?</span>
+                        <i class="fa-solid fa-chevron-down text-gray-400 group-open:rotate-180 transition"></i>
+                    </summary>
+                    <p class="text-sm text-gray-600 mt-4 leading-relaxed font-body">We take professional conduct seriously. Please email management directly at compliance@brickandbeam.bd.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 px-6 bg-concrete-black text-center border-t border-gray-800">
+        <p class="text-brick-main font-header font-bold uppercase tracking-[0.3em] text-xs mb-8">Follow Our Projects</p>
+        <div class="flex justify-center gap-8">
+            <a href="#" class="w-16 h-16 border border-gray-700 flex items-center justify-center text-gray-400 text-2xl hover:text-white hover:bg-brick-main hover:border-brick-main transition duration-300"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="w-16 h-16 border border-gray-700 flex items-center justify-center text-gray-400 text-2xl hover:text-white hover:bg-brick-main hover:border-brick-main transition duration-300"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="w-16 h-16 border border-gray-700 flex items-center justify-center text-gray-400 text-2xl hover:text-white hover:bg-brick-main hover:border-brick-main transition duration-300"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#" class="w-16 h-16 border border-gray-700 flex items-center justify-center text-gray-400 text-2xl hover:text-white hover:bg-brick-main hover:border-brick-main transition duration-300"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+    </section>
+
+    <footer class="bg-concrete-black text-white pt-20 pb-10 border-t border-gray-800">
+        <div class="max-w-[1400px] mx-auto px-6 grid md:grid-cols-4 gap-12 mb-16 border-b border-gray-800 pb-12">
+            <div>
+                <a href="#" class="font-header font-bold text-2xl uppercase tracking-tighter block mb-6">Brick<span class="text-brick-main">&</span>Beam</a>
+                <p class="text-gray-500 text-sm leading-relaxed mb-6">Redefining Real Estate in Bangladesh with integrity, transparency, and solid architectural principles.</p>
+            </div>
+            <div>
+                <h4 class="font-header font-bold text-lg uppercase mb-6 text-gray-300">Navigate</h4>
+                <ul class="space-y-3 font-header text-sm tracking-wide text-gray-500">
+                    <li><a href="listings.html" class="hover:text-white transition">Buy Property</a></li>
+                    <li><a href="sell.html" class="hover:text-white transition">Sell Property</a></li>
+                    <li><a href="land.html" class="hover:text-white transition">Landshare</a></li>
+                    <li><a href="projects.html" class="hover:text-white transition">New Projects</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-header font-bold text-lg uppercase mb-6 text-gray-300">Company</h4>
+                <ul class="space-y-3 font-header text-sm tracking-wide text-gray-500">
+                    <li><a href="#" class="hover:text-white transition">About Us</a></li>
+                    <li><a href="#" class="hover:text-white transition">Careers</a></li>
+                    <li><a href="#" class="hover:text-white transition">Privacy Policy</a></li>
+                    <li><a href="#" class="hover:text-white transition">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-header font-bold text-lg uppercase mb-6 text-gray-300">Contact</h4>
+                <ul class="space-y-4 text-sm text-gray-500">
+                    <li class="flex items-start gap-3"><i class="fa-solid fa-location-dot mt-1 text-brick-main"></i> Level 5, Brick Tower, Gulshan 1, Dhaka-1212</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-phone text-brick-main"></i> +880 1711 555 666</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-envelope text-brick-main"></i> info@brickandbeam.bd</li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-[1400px] mx-auto px-6 text-center text-gray-600 text-xs font-header uppercase tracking-widest">
+            <p>&copy; 2026 Brick & Beam Real Estate. Built for strength.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Form Submission Animation
+        function handleForm(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerText;
+            
+            btn.innerText = "SENDING...";
+            btn.classList.add('opacity-50', 'cursor-not-allowed');
+            
+            // Simulate Server Delay
+            setTimeout(() => {
+                document.getElementById('successMsg').classList.remove('hidden');
+                document.getElementById('successMsg').classList.add('flex');
+            }, 1500);
+            
+            return false;
+        }
+
+        // 2. Calendar Slot Selection
+        function selectTime(btn) {
+            // Remove active class from all
+            document.querySelectorAll('.time-slot').forEach(slot => {
+                slot.classList.remove('selected');
+            });
+            
+            // Add to clicked
+            btn.classList.add('selected');
+            
+            // Show confirmation
+            const display = document.getElementById('selectedTimeDisplay');
+            const conf = document.getElementById('bookingConfirmation');
+            
+            display.innerText = "OCT 28 at " + btn.innerText;
+            conf.classList.remove('hidden');
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interior Design | Brick & Beam</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brick: {
+                            light: '#fdba74',
+                            main: '#c2410c',
+                            dark: '#7c2d12',
+                        },
+                        concrete: {
+                            light: '#f8fafc',
+                            medium: '#cbd5e1',
+                            dark: '#334155',
+                            black: '#0f172a'
+                        }
+                    },
+                    fontFamily: {
+                        header: ['"Oswald"', 'sans-serif'],
+                        body: ['"Open Sans"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Before/After Slider Styles */
+        .comparison-container {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            height: 500px;
+        }
+        .img-comp-img {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+        .img-comp-img img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .slider-handle {
+            position: absolute;
+            z-index: 9;
+            cursor: ew-resize;
+            width: 40px;
+            height: 40px;
+            background-color: #c2410c;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            border: 2px solid white;
+        }
+        .slider-line {
+            position: absolute;
+            z-index: 8;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: white;
+            left: 50%;
+            cursor: ew-resize;
+        }
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: none;
+        }
+    </style>
+</head>
+<body class="bg-concrete-light text-concrete-dark font-body antialiased">
+
+    <nav id="navbar" class="sticky top-0 z-50 bg-white shadow-lg transition-all duration-300">
+        <div class="max-w-[1400px] mx-auto px-6 h-20 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 group">
+                <div class="h-10 w-10 bg-brick-main text-white flex items-center justify-center font-header font-bold text-xl border-2 border-brick-dark group-hover:bg-concrete-black transition">B</div>
+                <div class="flex flex-col">
+                    <span class="font-header font-bold text-2xl text-concrete-black uppercase leading-none tracking-tighter">Brick<span class="text-brick-main">&</span>Beam</span>
+                    <span class="text-[10px] uppercase tracking-[0.3em] text-gray-400 font-bold">Real Estate</span>
+                </div>
+            </a>
+            <ul class="hidden xl:flex items-center gap-8 font-header font-medium text-sm tracking-widest uppercase text-concrete-dark">
+                <li><a href="index.html" class="hover:text-brick-main transition">Home</a></li>
+                <li><a href="listings.html" class="hover:text-brick-main transition">Buy</a></li>
+                <li><a href="project_details.html" class="hover:text-brick-main transition">Projects</a></li>
+                <li><a href="land.html" class="hover:text-brick-main transition">Land</a></li>
+                <li><a href="sell.html" class="hover:text-brick-main transition">Sell</a></li>
+                <li><a href="interior.html" class="text-brick-main border-b-2 border-brick-main pb-1">Interior</a></li>
+                <li><a href="contact.html" class="hover:text-brick-main transition">Contact</a></li>
+            </ul>
+            <div class="flex items-center gap-4">
+                <a href="contact.html" class="hidden md:inline-block bg-concrete-black text-white px-6 py-2 font-header font-bold uppercase tracking-wider text-xs border border-transparent hover:bg-white hover:text-concrete-black hover:border-concrete-black transition">Consult Architect</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="relative bg-concrete-black h-[70vh] flex items-center overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=2000')] bg-cover bg-center opacity-40"></div>
+        <div class="relative z-10 max-w-[1400px] mx-auto px-6 w-full">
+            <div class="border-l-4 border-brick-main pl-8">
+                <span class="text-white font-header font-bold uppercase tracking-[0.3em] text-sm block mb-4">Turnkey Solutions</span>
+                <h1 class="font-header font-bold text-5xl md:text-7xl text-white uppercase leading-none mb-6">Designed for <br>Living.</h1>
+                <p class="text-gray-300 max-w-xl text-lg font-light leading-relaxed mb-8">
+                    We transform concrete shells into breathable homes. From space planning to custom furniture manufacturing, we handle it all.
+                </p>
+                <a href="#portfolio" class="bg-brick-main text-white px-8 py-3 font-header font-bold uppercase tracking-widest text-xs hover:bg-white hover:text-brick-main transition">View Portfolio</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="py-24 px-6 bg-white">
+        <div class="max-w-[1400px] mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="font-header font-bold text-3xl text-concrete-black uppercase">The Transformation</h2>
+                <p class="text-gray-500 text-sm mt-2">Drag the slider to see the difference.</p>
+            </div>
+            
+            <div class="comparison-container rounded-xl shadow-2xl relative" id="comparisonBox">
+                <div class="img-comp-img">
+                    <img src="https://images.unsplash.com/photo-1600210492493-0946911123ea?q=80&w=1200" alt="After">
+                    <span class="absolute top-4 right-4 bg-brick-main text-white px-3 py-1 font-header text-xs font-bold uppercase">After</span>
+                </div>
+                <div id="overlayImg" class="img-comp-img" style="width: 50%;">
+                    <img src="https://images.unsplash.com/photo-1600607686527-6fb886090705?q=80&w=1200" alt="Before" style="filter: grayscale(100%);">
+                    <span class="absolute top-4 left-4 bg-concrete-black text-white px-3 py-1 font-header text-xs font-bold uppercase">Before</span>
+                </div>
+                <div id="sliderHandle" class="slider-handle"><i class="fa-solid fa-arrows-left-right"></i></div>
+                <div id="sliderLine" class="slider-line"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-concrete-light">
+        <div class="max-w-[1200px] mx-auto grid md:grid-cols-3 gap-12 text-center">
+            <div class="fade-in-section">
+                <i class="fa-solid fa-ruler-combined text-5xl text-concrete-dark mb-6"></i>
+                <h3 class="font-header font-bold text-xl uppercase mb-3">Space Planning</h3>
+                <p class="text-sm text-gray-500 leading-relaxed">Maximizing every square foot. We specialize in smart storage solutions for Dhaka's compact apartments.</p>
+            </div>
+            <div class="fade-in-section" style="transition-delay: 100ms;">
+                <i class="fa-solid fa-lightbulb text-5xl text-brick-main mb-6"></i>
+                <h3 class="font-header font-bold text-xl uppercase mb-3">Lighting Design</h3>
+                <p class="text-sm text-gray-500 leading-relaxed">Using layers of ambient, task, and accent lighting to create warmth and drama in your home.</p>
+            </div>
+            <div class="fade-in-section" style="transition-delay: 200ms;">
+                <i class="fa-solid fa-couch text-5xl text-concrete-dark mb-6"></i>
+                <h3 class="font-header font-bold text-xl uppercase mb-3">Bespoke Furniture</h3>
+                <p class="text-sm text-gray-500 leading-relaxed">Handcrafted in our own factory using premium Chittagong Teak and imported fabrics.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-white">
+        <div class="max-w-[1400px] mx-auto">
+            <h2 class="font-header font-bold text-3xl text-concrete-black uppercase mb-12 border-l-4 border-brick-main pl-4">Signature Styles</h2>
+            <div class="grid md:grid-cols-3 gap-1">
+                <div class="relative group h-[500px] overflow-hidden cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=600" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-concrete-black/40 group-hover:bg-concrete-black/20 transition"></div>
+                    <div class="absolute bottom-8 left-8 text-white">
+                        <h3 class="font-header font-bold text-2xl uppercase mb-2">Modern Minimal</h3>
+                        <p class="text-sm opacity-0 group-hover:opacity-100 transition transform translate-y-4 group-hover:translate-y-0">Clean lines, neutral palette, clutter-free.</p>
+                    </div>
+                </div>
+                <div class="relative group h-[500px] overflow-hidden cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1507089947368-19c1da9775ae?q=80&w=600" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-concrete-black/40 group-hover:bg-concrete-black/20 transition"></div>
+                    <div class="absolute bottom-8 left-8 text-white">
+                        <h3 class="font-header font-bold text-2xl uppercase mb-2">Industrial Chic</h3>
+                        <p class="text-sm opacity-0 group-hover:opacity-100 transition transform translate-y-4 group-hover:translate-y-0">Exposed brick, metal accents, raw textures.</p>
+                    </div>
+                </div>
+                <div class="relative group h-[500px] overflow-hidden cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?q=80&w=600" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-concrete-black/40 group-hover:bg-concrete-black/20 transition"></div>
+                    <div class="absolute bottom-8 left-8 text-white">
+                        <h3 class="font-header font-bold text-2xl uppercase mb-2">Neo Classic</h3>
+                        <p class="text-sm opacity-0 group-hover:opacity-100 transition transform translate-y-4 group-hover:translate-y-0"> ornate moldings, marble floors, luxury.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-concrete-dark text-white">
+        <div class="max-w-[1200px] mx-auto">
+            <h2 class="font-header font-bold text-3xl uppercase mb-16 text-center">From Concept to Keys</h2>
+            <div class="space-y-12">
+                <div class="flex flex-col md:flex-row gap-8 items-center fade-in-section">
+                    <div class="w-16 h-16 rounded-full border-2 border-brick-main flex items-center justify-center font-header font-bold text-2xl text-brick-main shrink-0">01</div>
+                    <div class="flex-1">
+                        <h4 class="font-header font-bold text-xl uppercase mb-2">Consultation & Measurement</h4>
+                        <p class="text-gray-400 text-sm">We visit your site, take measurements, and discuss your lifestyle needs and budget.</p>
+                    </div>
+                </div>
+                <div class="flex flex-col md:flex-row gap-8 items-center fade-in-section">
+                    <div class="w-16 h-16 rounded-full border-2 border-white flex items-center justify-center font-header font-bold text-2xl text-white shrink-0">02</div>
+                    <div class="flex-1">
+                        <h4 class="font-header font-bold text-xl uppercase mb-2">3D Visualization</h4>
+                        <p class="text-gray-400 text-sm">Our architects create realistic 3D renders so you can see exactly how your home will look before we start.</p>
+                    </div>
+                </div>
+                <div class="flex flex-col md:flex-row gap-8 items-center fade-in-section">
+                    <div class="w-16 h-16 rounded-full border-2 border-white flex items-center justify-center font-header font-bold text-2xl text-white shrink-0">03</div>
+                    <div class="flex-1">
+                        <h4 class="font-header font-bold text-xl uppercase mb-2">Execution & Fit-out</h4>
+                        <p class="text-gray-400 text-sm">Our team handles civil work, electrical, plumbing, painting, and carpentry. You get weekly video updates.</p>
+                    </div>
+                </div>
+                <div class="flex flex-col md:flex-row gap-8 items-center fade-in-section">
+                    <div class="w-16 h-16 rounded-full bg-brick-main border-2 border-brick-main flex items-center justify-center font-header font-bold text-2xl text-white shrink-0">04</div>
+                    <div class="flex-1">
+                        <h4 class="font-header font-bold text-xl uppercase mb-2">Handover</h4>
+                        <p class="text-gray-400 text-sm">We clean up, style the furniture, and hand over the keys to your new home.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-white">
+        <div class="max-w-[1200px] mx-auto text-center">
+            <span class="text-brick-main font-header font-bold uppercase tracking-widest text-sm">Quality First</span>
+            <h2 class="font-header font-bold text-3xl text-concrete-black mt-2 mb-12 uppercase">Premium Materials</h2>
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-6">
+                <div class="group">
+                    <div class="h-32 rounded-full overflow-hidden mb-4 border-4 border-gray-100 group-hover:border-brick-main transition">
+                        <img src="https://images.unsplash.com/photo-1610219586077-4740eb6509f6?q=80&w=200" class="w-full h-full object-cover">
+                    </div>
+                    <p class="font-header font-bold text-xs uppercase">Italian Marble</p>
+                </div>
+                <div class="group">
+                    <div class="h-32 rounded-full overflow-hidden mb-4 border-4 border-gray-100 group-hover:border-brick-main transition">
+                        <img src="https://images.unsplash.com/photo-1541336528065-8f1fdc435835?q=80&w=200" class="w-full h-full object-cover">
+                    </div>
+                    <p class="font-header font-bold text-xs uppercase">Burma Teak</p>
+                </div>
+                <div class="group">
+                    <div class="h-32 rounded-full overflow-hidden mb-4 border-4 border-gray-100 group-hover:border-brick-main transition">
+                        <img src="https://images.unsplash.com/photo-1633633722234-a03494793867?q=80&w=200" class="w-full h-full object-cover">
+                    </div>
+                    <p class="font-header font-bold text-xs uppercase">Brass Fittings</p>
+                </div>
+                <div class="group">
+                    <div class="h-32 rounded-full overflow-hidden mb-4 border-4 border-gray-100 group-hover:border-brick-main transition">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=200" class="w-full h-full object-cover">
+                    </div>
+                    <p class="font-header font-bold text-xs uppercase">Tempered Glass</p>
+                </div>
+                <div class="group">
+                    <div class="h-32 rounded-full overflow-hidden mb-4 border-4 border-gray-100 group-hover:border-brick-main transition">
+                        <img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?q=80&w=200" class="w-full h-full object-cover">
+                    </div>
+                    <p class="font-header font-bold text-xs uppercase">Texture Paint</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-concrete-light border-y border-gray-200">
+        <div class="max-w-[1200px] mx-auto">
+            <h2 class="font-header font-bold text-3xl text-concrete-black uppercase mb-12 text-center">Design Packages</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 border border-gray-200 hover:border-brick-main transition duration-300">
+                    <h3 class="font-header font-bold text-xl uppercase mb-2">Essential</h3>
+                    <p class="text-sm text-gray-500 mb-6">For rental properties.</p>
+                    <p class="text-4xl font-header font-bold text-concrete-black mb-6">৳ 1,200 <span class="text-sm font-normal text-gray-400">/sft</span></p>
+                    <ul class="space-y-3 text-sm text-gray-600 mb-8 font-header uppercase tracking-wide">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brick-main"></i> 2D Layout Plan</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brick-main"></i> False Ceiling</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brick-main"></i> Standard Paint</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brick-main"></i> Kitchen Cabinets</li>
+                    </ul>
+                    <a href="contact.html" class="block text-center border border-concrete-black text-concrete-black py-3 font-header font-bold uppercase text-xs hover:bg-concrete-black hover:text-white transition">Select</a>
+                </div>
+                <div class="bg-concrete-black text-white p-8 border border-concrete-black transform md:-translate-y-4 shadow-xl">
+                    <span class="bg-brick-main text-white px-3 py-1 text-[10px] font-bold uppercase tracking-widest mb-4 inline-block">Best Value</span>
+                    <h3 class="font-header font-bold text-xl uppercase mb-2">Premium</h3>
+                    <p class="text-sm text-gray-400 mb-6">For family living.</p>
+                    <p class="text-4xl font-header font-bold mb-6">৳ 1,800 <span class="text-sm font-normal text-gray-400">/sft</span></p>
+                    <ul class="space-y-3 text-sm text-gray-300 mb-8 font-header uppercase tracking-wide">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brick-main"></i> 3D Visualization</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brick-main"></i> Wall Paneling</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brick-main"></i> Custom Wardrobes</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brick-main"></i> Decorative Lights</li>
+                    </ul>
+                    <a href="contact.html" class="block text-center bg-brick-main text-white py-3 font-header font-bold uppercase text-xs hover:bg-white hover:text-brick-main transition">Select</a>
+                </div>
+                <div class="bg-white p-8 border border-gray-200 hover:border-brick-main transition duration-300">
+                    <h3 class="font-header font-bold text-xl uppercase mb-2">Luxury</h3>
+                    <p class="text-sm text-gray-500 mb-6">For exclusive penthouses.</p>
+                    <p class="text-4xl font-header font-bold text-concrete-black mb-6">৳ 2,500+ <span class="text-sm font-normal text-gray-400">/sft</span></p>
+                    <ul class="space-y-3 text-sm text-gray-600 mb-8 font-header uppercase tracking-wide">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brick-main"></i> Full VR Walkthrough</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brick-main"></i> Imported Marble</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brick-main"></i> Smart Home Automation</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brick-main"></i> Premium Veneer</li>
+                    </ul>
+                    <a href="contact.html" class="block text-center border border-concrete-black text-concrete-black py-3 font-header font-bold uppercase text-xs hover:bg-concrete-black hover:text-white transition">Select</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" class="py-24 px-6 bg-white">
+        <div class="max-w-[1400px] mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-12">
+                <h2 class="font-header font-bold text-3xl text-concrete-black uppercase">Recent Projects</h2>
+                <div class="flex gap-4 mt-4 md:mt-0 font-header font-bold uppercase text-xs">
+                    <button onclick="filterPortfolio('all')" class="text-brick-main border-b-2 border-brick-main">All</button>
+                    <button onclick="filterPortfolio('living')" class="text-gray-400 hover:text-concrete-black transition">Living</button>
+                    <button onclick="filterPortfolio('bedroom')" class="text-gray-400 hover:text-concrete-black transition">Bedroom</button>
+                    <button onclick="filterPortfolio('kitchen')" class="text-gray-400 hover:text-concrete-black transition">Kitchen</button>
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="portfolio-item living h-64 bg-gray-200 group relative overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=600" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-concrete-black/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white font-header font-bold uppercase tracking-widest">Gulshan Residence</div>
+                </div>
+                <div class="portfolio-item kitchen h-64 bg-gray-200 group relative overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1556912998-c57cc6b63cd7?q=80&w=600" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-concrete-black/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white font-header font-bold uppercase tracking-widest">Modular Kitchen</div>
+                </div>
+                <div class="portfolio-item bedroom h-64 bg-gray-200 group relative overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?q=80&w=600" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-concrete-black/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white font-header font-bold uppercase tracking-widest">Master Bedroom</div>
+                </div>
+                <div class="portfolio-item living h-64 bg-gray-200 group relative overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1600566752355-35792bedcfe1?q=80&w=600" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-concrete-black/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white font-header font-bold uppercase tracking-widest">Banani Lounge</div>
+                </div>
+                <div class="portfolio-item bedroom h-64 bg-gray-200 group relative overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1616594039964-40891a909d99?q=80&w=600" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-concrete-black/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white font-header font-bold uppercase tracking-widest">Guest Room</div>
+                </div>
+                <div class="portfolio-item kitchen h-64 bg-gray-200 group relative overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1600585152220-90363fe7e115?q=80&w=600" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-concrete-black/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white font-header font-bold uppercase tracking-widest">Open Plan Kitchen</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-concrete-light">
+        <div class="max-w-[800px] mx-auto">
+            <h2 class="font-header font-bold text-3xl text-concrete-black uppercase mb-10 text-center">Interior FAQ</h2>
+            <div class="space-y-4">
+                <details class="group bg-white p-6 border border-gray-200 cursor-pointer">
+                    <summary class="flex justify-between items-center font-header font-bold uppercase text-sm text-concrete-dark list-none">
+                        <span>What is the timeline for a 3-bedroom flat?</span>
+                        <i class="fa-solid fa-plus text-brick-main group-open:rotate-45 transition"></i>
+                    </summary>
+                    <p class="text-sm text-gray-600 mt-4 leading-relaxed font-body">Typically 60 to 90 days from the design approval date. Timeline varies based on the complexity of false ceilings and custom carpentry.</p>
+                </details>
+                <details class="group bg-white p-6 border border-gray-200 cursor-pointer">
+                    <summary class="flex justify-between items-center font-header font-bold uppercase text-sm text-concrete-dark list-none">
+                        <span>Do you provide a warranty?</span>
+                        <i class="fa-solid fa-plus text-brick-main group-open:rotate-45 transition"></i>
+                    </summary>
+                    <p class="text-sm text-gray-600 mt-4 leading-relaxed font-body">Yes, we provide a 1-year service warranty on workmanship and a 5-year warranty on plywood/boards against termites.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-concrete-black text-white text-center">
+        <div class="max-w-[800px] mx-auto">
+            <i class="fa-solid fa-pencil-ruler text-6xl text-brick-main mb-6"></i>
+            <h2 class="font-header font-bold text-4xl uppercase mb-6">Let's Design Your Dream.</h2>
+            <p class="text-gray-400 mb-10 max-w-lg mx-auto">Book a free site visit with our Lead Architect. We will provide a preliminary layout and cost estimate.</p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center">
+                <a href="contact.html" class="bg-brick-main px-10 py-4 font-header font-bold uppercase tracking-widest text-xs hover:bg-white hover:text-brick-main transition">Book Site Visit</a>
+                <a href="tel:+8801711555666" class="border border-white px-10 py-4 font-header font-bold uppercase tracking-widest text-xs hover:bg-white hover:text-concrete-black transition">Call Now</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-concrete-black text-white pt-20 pb-10 border-t border-gray-800">
+        <div class="max-w-[1400px] mx-auto px-6 grid md:grid-cols-4 gap-12 mb-16 border-b border-gray-800 pb-12">
+            <div>
+                <a href="#" class="font-header font-bold text-2xl uppercase tracking-tighter block mb-6">Brick<span class="text-brick-main">&</span>Beam</a>
+                <p class="text-gray-500 text-sm leading-relaxed mb-6">Redefining Real Estate in Bangladesh with integrity, transparency, and solid architectural principles.</p>
+            </div>
+            <div>
+                <h4 class="font-header font-bold text-lg uppercase mb-6 text-gray-300">Navigate</h4>
+                <ul class="space-y-3 font-header text-sm tracking-wide text-gray-500">
+                    <li><a href="listings.html" class="hover:text-white transition">Buy Property</a></li>
+                    <li><a href="sell.html" class="hover:text-white transition">Sell Property</a></li>
+                    <li><a href="land.html" class="hover:text-white transition">Landshare</a></li>
+                    <li><a href="interior.html" class="text-white transition">Interior</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-header font-bold text-lg uppercase mb-6 text-gray-300">Company</h4>
+                <ul class="space-y-3 font-header text-sm tracking-wide text-gray-500">
+                    <li><a href="#" class="hover:text-white transition">About Us</a></li>
+                    <li><a href="#" class="hover:text-white transition">Careers</a></li>
+                    <li><a href="#" class="hover:text-white transition">Privacy Policy</a></li>
+                    <li><a href="#" class="hover:text-white transition">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-header font-bold text-lg uppercase mb-6 text-gray-300">Contact</h4>
+                <ul class="space-y-4 text-sm text-gray-500">
+                    <li class="flex items-start gap-3"><i class="fa-solid fa-location-dot mt-1 text-brick-main"></i> Level 5, Brick Tower, Gulshan 1, Dhaka-1212</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-phone text-brick-main"></i> +880 1711 555 666</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-envelope text-brick-main"></i> info@brickandbeam.bd</li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-[1400px] mx-auto px-6 text-center text-gray-600 text-xs font-header uppercase tracking-widest">
+            <p>&copy; 2026 Brick & Beam Real Estate. Built for strength.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Intersection Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('is-visible');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-in-section').forEach(section => observer.observe(section));
+
+        // 2. Portfolio Filter
+        function filterPortfolio(category) {
+            const items = document.querySelectorAll('.portfolio-item');
+            items.forEach(item => {
+                if (category === 'all' || item.classList.contains(category)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // 3. Before/After Slider Logic
+        function initComparison() {
+            const container = document.getElementById('comparisonBox');
+            const overlay = document.getElementById('overlayImg');
+            const handle = document.getElementById('sliderHandle');
+            const line = document.getElementById('sliderLine');
+            let active = false;
+
+            // Events
+            handle.addEventListener('mousedown', slideReady);
+            window.addEventListener('mouseup', slideFinish);
+            window.addEventListener('mousemove', slideMove);
+            handle.addEventListener('touchstart', slideReady);
+            window.addEventListener('touchend', slideFinish);
+            window.addEventListener('touchmove', slideMove);
+
+            function slideReady(e) {
+                e.preventDefault();
+                active = true;
+            }
+
+            function slideFinish() {
+                active = false;
+            }
+
+            function slideMove(e) {
+                if (!active) return;
+                let pos = getCursorPos(e);
+                // Constrain
+                if (pos < 0) pos = 0;
+                if (pos > container.offsetWidth) pos = container.offsetWidth;
+                
+                slide(pos);
+            }
+
+            function getCursorPos(e) {
+                const rect = container.getBoundingClientRect();
+                let x = (e.changedTouches ? e.changedTouches[0].pageX : e.pageX) - rect.left;
+                return x - window.pageXOffset;
+            }
+
+            function slide(x) {
+                overlay.style.width = x + "px";
+                handle.style.left = x + "px";
+                line.style.left = x + "px";
+            }
+        }
+
+        // Initialize when DOM loaded
+        document.addEventListener('DOMContentLoaded', initComparison);
+    </script>
+
+</body>
+</html>

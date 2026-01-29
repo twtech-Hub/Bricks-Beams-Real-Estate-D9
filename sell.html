@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sell Your Property | Brick & Beam</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brick: {
+                            light: '#fdba74',
+                            main: '#c2410c',
+                            dark: '#7c2d12',
+                        },
+                        concrete: {
+                            light: '#f8fafc',
+                            medium: '#cbd5e1',
+                            dark: '#334155',
+                            black: '#0f172a'
+                        }
+                    },
+                    fontFamily: {
+                        header: ['"Oswald"', 'sans-serif'],
+                        body: ['"Open Sans"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: none;
+        }
+    </style>
+</head>
+<body class="bg-concrete-light text-concrete-dark font-body antialiased">
+
+    <nav id="navbar" class="sticky top-0 z-50 bg-white shadow-lg transition-all duration-300">
+        <div class="max-w-[1400px] mx-auto px-6 h-20 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 group">
+                <div class="h-10 w-10 bg-brick-main text-white flex items-center justify-center font-header font-bold text-xl border-2 border-brick-dark group-hover:bg-concrete-black transition">B</div>
+                <div class="flex flex-col">
+                    <span class="font-header font-bold text-2xl text-concrete-black uppercase leading-none tracking-tighter">Brick<span class="text-brick-main">&</span>Beam</span>
+                    <span class="text-[10px] uppercase tracking-[0.3em] text-gray-400 font-bold">Real Estate</span>
+                </div>
+            </a>
+            <ul class="hidden xl:flex items-center gap-8 font-header font-medium text-sm tracking-widest uppercase text-concrete-dark">
+                <li><a href="index.html" class="hover:text-brick-main transition">Home</a></li>
+                <li><a href="listings.html" class="hover:text-brick-main transition">Buy</a></li>
+                <li><a href="project_details.html" class="hover:text-brick-main transition">Projects</a></li>
+                <li><a href="land.html" class="hover:text-brick-main transition">Land</a></li>
+                <li><a href="sell.html" class="text-brick-main border-b-2 border-brick-main pb-1">Sell</a></li>
+                <li><a href="interior.html" class="hover:text-brick-main transition">Interior</a></li>
+                <li><a href="contact.html" class="hover:text-brick-main transition">Contact</a></li>
+            </ul>
+            <div class="flex items-center gap-4">
+                <a href="contact.html" class="hidden md:inline-block bg-concrete-black text-white px-6 py-2 font-header font-bold uppercase tracking-wider text-xs border border-transparent hover:bg-white hover:text-concrete-black hover:border-concrete-black transition">Book Viewing</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="relative bg-concrete-black py-20 lg:py-32 px-6 flex items-center overflow-hidden">
+        <div class="absolute inset-0 opacity-20 bg-[url('https://images.unsplash.com/photo-1556912173-3db4d6be684e?q=80&w=2000')] bg-cover bg-center"></div>
+        
+        <div class="max-w-[1400px] mx-auto grid lg:grid-cols-2 gap-16 relative z-10 w-full items-center">
+            <div class="text-white">
+                <span class="text-brick-main font-header font-bold uppercase tracking-[0.3em] text-sm">Vendor Services</span>
+                <h1 class="font-header font-bold text-5xl md:text-7xl uppercase mt-4 mb-6 leading-none">Maximize <br>Your Asset.</h1>
+                <p class="text-gray-400 text-lg mb-8 max-w-lg font-light leading-relaxed">
+                    Don't leave money on the table. We use data-driven valuation and premium marketing to sell your property at the highest market rate.
+                </p>
+                <div class="flex gap-4">
+                    <a href="#valuation" class="bg-brick-main text-white px-8 py-4 font-header font-bold uppercase tracking-widest text-xs hover:bg-white hover:text-brick-main transition">Get Free Valuation</a>
+                </div>
+            </div>
+            
+            <div class="bg-white/5 border border-white/10 p-8 backdrop-blur-sm rounded-none">
+                <div class="grid grid-cols-2 gap-8 text-center">
+                    <div>
+                        <p class="font-header font-bold text-4xl text-white">21 Days</p>
+                        <p class="text-xs text-brick-main uppercase tracking-widest mt-2">Avg. Time to Sell</p>
+                    </div>
+                    <div>
+                        <p class="font-header font-bold text-4xl text-white">5,000+</p>
+                        <p class="text-xs text-brick-main uppercase tracking-widest mt-2">Active Buyers</p>
+                    </div>
+                    <div>
+                        <p class="font-header font-bold text-4xl text-white">100%</p>
+                        <p class="text-xs text-brick-main uppercase tracking-widest mt-2">Legal Compliance</p>
+                    </div>
+                    <div>
+                        <p class="font-header font-bold text-4xl text-white">Zero</p>
+                        <p class="text-xs text-brick-main uppercase tracking-widest mt-2">Upfront Fees</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="valuation" class="py-24 px-6 bg-white -mt-10 relative z-20">
+        <div class="max-w-[1000px] mx-auto bg-concrete-light border border-gray-200 p-10 shadow-2xl fade-in-section">
+            <h2 class="font-header font-bold text-3xl text-concrete-black uppercase text-center mb-2">Instant Valuation Estimator</h2>
+            <p class="text-center text-gray-500 text-sm mb-10">Based on real-time average transaction data in Dhaka.</p>
+            
+            <div class="grid md:grid-cols-3 gap-6 mb-8">
+                <div>
+                    <label class="block text-xs font-bold uppercase text-gray-400 mb-2">Location</label>
+                    <select id="areaSelect" class="w-full p-4 bg-white border border-gray-200 font-header font-bold text-concrete-dark uppercase focus:outline-none focus:border-brick-main">
+                        <option value="25000">Gulshan (৳25k/sft)</option>
+                        <option value="22000">Banani (৳22k/sft)</option>
+                        <option value="9500">Bashundhara (৳9.5k/sft)</option>
+                        <option value="8000">Uttara (৳8k/sft)</option>
+                        <option value="12000">Dhanmondi (৳12k/sft)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-gray-400 mb-2">Size (Sq Ft)</label>
+                    <input type="number" id="sizeInput" placeholder="e.g. 2000" class="w-full p-4 bg-white border border-gray-200 font-header font-bold text-concrete-dark focus:outline-none focus:border-brick-main">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-gray-400 mb-2">Property Type</label>
+                    <select class="w-full p-4 bg-white border border-gray-200 font-header font-bold text-concrete-dark uppercase focus:outline-none focus:border-brick-main">
+                        <option>Apartment (Ready)</option>
+                        <option>Apartment (Used)</option>
+                        <option>Commercial Space</option>
+                    </select>
+                </div>
+            </div>
+            
+            <button onclick="calculateValuation()" class="w-full bg-concrete-black text-white py-4 font-header font-bold uppercase tracking-widest hover:bg-brick-main transition">Calculate Estimate</button>
+            
+            <div id="resultBox" class="hidden mt-8 text-center border-t-2 border-dashed border-gray-300 pt-8">
+                <p class="text-xs text-gray-500 uppercase tracking-widest mb-2">Estimated Market Value</p>
+                <p id="valuationResult" class="font-header font-bold text-5xl text-brick-main">৳ 0</p>
+                <p class="text-xs text-gray-400 mt-4 italic">*This is an automated estimate. For an official valuation report, please schedule a visit.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-white">
+        <div class="max-w-[1400px] mx-auto text-center">
+            <h2 class="font-header font-bold text-3xl text-concrete-black uppercase mb-16">How We Sell</h2>
+            <div class="grid md:grid-cols-4 gap-12">
+                <div class="group fade-in-section">
+                    <div class="w-20 h-20 bg-concrete-light border-2 border-concrete-dark flex items-center justify-center mx-auto mb-6 group-hover:bg-brick-main group-hover:border-brick-main transition duration-500">
+                        <i class="fa-solid fa-clipboard-check text-2xl text-concrete-dark group-hover:text-white transition"></i>
+                    </div>
+                    <h4 class="font-header font-bold text-lg uppercase mb-2">1. Audit</h4>
+                    <p class="text-xs text-gray-500 leading-relaxed">We verify your deeds and conduct a physical inspection to fix the price.</p>
+                </div>
+                <div class="group fade-in-section" style="transition-delay: 100ms;">
+                    <div class="w-20 h-20 bg-concrete-light border-2 border-concrete-dark flex items-center justify-center mx-auto mb-6 group-hover:bg-brick-main group-hover:border-brick-main transition duration-500">
+                        <i class="fa-solid fa-camera text-2xl text-concrete-dark group-hover:text-white transition"></i>
+                    </div>
+                    <h4 class="font-header font-bold text-lg uppercase mb-2">2. Staging</h4>
+                    <p class="text-xs text-gray-500 leading-relaxed">Professional photography, 3D tours, and clean-up to attract premium buyers.</p>
+                </div>
+                <div class="group fade-in-section" style="transition-delay: 200ms;">
+                    <div class="w-20 h-20 bg-concrete-light border-2 border-concrete-dark flex items-center justify-center mx-auto mb-6 group-hover:bg-brick-main group-hover:border-brick-main transition duration-500">
+                        <i class="fa-solid fa-bullhorn text-2xl text-concrete-dark group-hover:text-white transition"></i>
+                    </div>
+                    <h4 class="font-header font-bold text-lg uppercase mb-2">3. Marketing</h4>
+                    <p class="text-xs text-gray-500 leading-relaxed">Listed on 10+ portals, social media ads, and sent to our investor database.</p>
+                </div>
+                <div class="group fade-in-section" style="transition-delay: 300ms;">
+                    <div class="w-20 h-20 bg-concrete-light border-2 border-concrete-dark flex items-center justify-center mx-auto mb-6 group-hover:bg-brick-main group-hover:border-brick-main transition duration-500">
+                        <i class="fa-solid fa-handshake-simple text-2xl text-concrete-dark group-hover:text-white transition"></i>
+                    </div>
+                    <h4 class="font-header font-bold text-lg uppercase mb-2">4. Closing</h4>
+                    <p class="text-xs text-gray-500 leading-relaxed">We handle negotiation, registration paperwork, and payment security.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-concrete-black text-white">
+        <div class="max-w-[1400px] mx-auto grid lg:grid-cols-2 gap-16 items-center">
+            <div class="order-2 lg:order-1 relative">
+                <div class="absolute -top-4 -left-4 w-24 h-24 border-t-4 border-l-4 border-brick-main"></div>
+                <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=800" class="w-full grayscale hover:grayscale-0 transition duration-1000">
+            </div>
+            <div class="order-1 lg:order-2 fade-in-section">
+                <span class="text-brick-main font-header font-bold uppercase tracking-widest text-sm">Exposure Matters</span>
+                <h2 class="font-header font-bold text-4xl text-white mt-2 mb-6 uppercase">We Make Your Property <br>Look Expensive.</h2>
+                <p class="text-gray-400 leading-relaxed mb-8">
+                    Smartphone photos don't sell luxury. We invest in high-end media production for every exclusive listing.
+                </p>
+                <ul class="space-y-4 font-header text-sm font-bold uppercase tracking-wider text-gray-300">
+                    <li class="flex items-center gap-4"><i class="fa-solid fa-drone text-brick-main"></i> Drone Aerial Shots</li>
+                    <li class="flex items-center gap-4"><i class="fa-solid fa-video text-brick-main"></i> 4K Video Tours</li>
+                    <li class="flex items-center gap-4"><i class="fa-solid fa-cube text-brick-main"></i> 3D Floor Plans</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-brick-main text-white">
+        <div class="max-w-[1200px] mx-auto text-center">
+            <i class="fa-solid fa-building-user text-6xl mb-6 text-brick-light"></i>
+            <h2 class="font-header font-bold text-4xl uppercase mb-6">Landowners: Develop with Us</h2>
+            <p class="text-white/80 max-w-2xl mx-auto mb-10 text-lg">
+                Do you own land in a prime location? Don't just sell it. Partner with us for a Joint Venture development. Get the highest Singing Money and Apartment Ratio (up to 50%).
+            </p>
+            <div class="flex justify-center gap-4">
+                <a href="contact.html" class="bg-white text-brick-main px-8 py-3 font-header font-bold uppercase tracking-widest text-xs hover:bg-concrete-black hover:text-white transition">Request Proposal</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-concrete-light">
+        <div class="max-w-[1400px] mx-auto">
+            <div class="flex justify-between items-end mb-12">
+                <h2 class="font-header font-bold text-3xl text-concrete-black uppercase">Recent Sales</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-6 shadow-sm border border-gray-200">
+                    <div class="flex items-center gap-4 mb-4">
+                        <img src="https://images.unsplash.com/photo-1560520653-9e0e4c89eb11?q=80&w=200" class="w-16 h-16 object-cover grayscale">
+                        <div>
+                            <h4 class="font-header font-bold text-lg uppercase">Gulshan Apt</h4>
+                            <p class="text-xs text-brick-main font-bold uppercase">Sold in 14 Days</p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-gray-500 italic">"Brick & Beam found a buyer from the UK within two weeks. The legal team handled the POA seamlessly."</p>
+                </div>
+                <div class="bg-white p-6 shadow-sm border border-gray-200">
+                    <div class="flex items-center gap-4 mb-4">
+                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=200" class="w-16 h-16 object-cover grayscale">
+                        <div>
+                            <h4 class="font-header font-bold text-lg uppercase">Banani Plot</h4>
+                            <p class="text-xs text-brick-main font-bold uppercase">Sold Above Asking</p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-gray-500 italic">"Their valuation was higher than other agencies, and they actually achieved that price. Highly recommended."</p>
+                </div>
+                <div class="bg-white p-6 shadow-sm border border-gray-200">
+                    <div class="flex items-center gap-4 mb-4">
+                        <img src="https://images.unsplash.com/photo-1554469384-e58fac16e23a?q=80&w=200" class="w-16 h-16 object-cover grayscale">
+                        <div>
+                            <h4 class="font-header font-bold text-lg uppercase">Uttara Commercial</h4>
+                            <p class="text-xs text-brick-main font-bold uppercase">Leased to MNC</p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-gray-500 italic">"We needed a corporate tenant. They vetted the company and handled the 5-year lease agreement."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-white border-t border-gray-200">
+        <div class="max-w-[1000px] mx-auto text-center">
+            <h2 class="font-header font-bold text-3xl text-concrete-black uppercase mb-10">Documents Checklist</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-left">
+                <div class="flex items-center gap-3 p-4 bg-concrete-light border border-gray-200">
+                    <i class="fa-solid fa-check text-brick-main"></i>
+                    <span class="text-xs font-bold uppercase text-concrete-dark">Title Deed</span>
+                </div>
+                <div class="flex items-center gap-3 p-4 bg-concrete-light border border-gray-200">
+                    <i class="fa-solid fa-check text-brick-main"></i>
+                    <span class="text-xs font-bold uppercase text-concrete-dark">Bio Deed</span>
+                </div>
+                <div class="flex items-center gap-3 p-4 bg-concrete-light border border-gray-200">
+                    <i class="fa-solid fa-check text-brick-main"></i>
+                    <span class="text-xs font-bold uppercase text-concrete-dark">Mutation Porcha</span>
+                </div>
+                <div class="flex items-center gap-3 p-4 bg-concrete-light border border-gray-200">
+                    <i class="fa-solid fa-check text-brick-main"></i>
+                    <span class="text-xs font-bold uppercase text-concrete-dark">Khajna Receipt</span>
+                </div>
+                <div class="flex items-center gap-3 p-4 bg-concrete-light border border-gray-200">
+                    <i class="fa-solid fa-check text-brick-main"></i>
+                    <span class="text-xs font-bold uppercase text-concrete-dark">City Corp Tax</span>
+                </div>
+                <div class="flex items-center gap-3 p-4 bg-concrete-light border border-gray-200">
+                    <i class="fa-solid fa-check text-brick-main"></i>
+                    <span class="text-xs font-bold uppercase text-concrete-dark">NID Copy</span>
+                </div>
+                <div class="flex items-center gap-3 p-4 bg-concrete-light border border-gray-200">
+                    <i class="fa-solid fa-check text-brick-main"></i>
+                    <span class="text-xs font-bold uppercase text-concrete-dark">Photos</span>
+                </div>
+                <div class="flex items-center gap-3 p-4 bg-concrete-light border border-gray-200">
+                    <i class="fa-solid fa-check text-brick-main"></i>
+                    <span class="text-xs font-bold uppercase text-concrete-dark">Floor Plan</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-concrete-light">
+        <div class="max-w-[800px] mx-auto">
+            <h2 class="font-header font-bold text-3xl text-concrete-black uppercase mb-10 text-center">Seller FAQ</h2>
+            <div class="space-y-4">
+                <details class="group bg-white p-6 border border-gray-200 cursor-pointer">
+                    <summary class="flex justify-between items-center font-header font-bold uppercase text-sm text-concrete-dark list-none">
+                        <span>What are the selling fees?</span>
+                        <i class="fa-solid fa-plus text-brick-main group-open:rotate-45 transition"></i>
+                    </summary>
+                    <p class="text-sm text-gray-600 mt-4 leading-relaxed font-body">We charge a standard brokerage fee of 2-3% of the final sale price, payable only upon successful registration. There are no upfront listing fees.</p>
+                </details>
+                <details class="group bg-white p-6 border border-gray-200 cursor-pointer">
+                    <summary class="flex justify-between items-center font-header font-bold uppercase text-sm text-concrete-dark list-none">
+                        <span>Who pays for registration costs?</span>
+                        <i class="fa-solid fa-plus text-brick-main group-open:rotate-45 transition"></i>
+                    </summary>
+                    <p class="text-sm text-gray-600 mt-4 leading-relaxed font-body">In Bangladesh, the buyer typically pays all registration costs (Stamp duty, VAT, etc.). However, Capital Gains Tax (if applicable) is the seller's responsibility.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-concrete-black text-white relative">
+        <div class="max-w-[800px] mx-auto bg-white p-10 lg:p-16 relative z-10 shadow-2xl">
+            <h2 class="font-header font-bold text-3xl text-concrete-black uppercase mb-2 text-center">List Your Property</h2>
+            <p class="text-gray-500 text-center text-sm mb-10">Fill out the details below. Our listing manager will contact you within 24 hours.</p>
+            
+            <form class="space-y-6">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-gray-400 mb-2">Your Name</label>
+                        <input type="text" class="w-full bg-concrete-light border border-gray-200 p-3 font-header text-sm text-concrete-dark focus:border-brick-main outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-gray-400 mb-2">Phone Number</label>
+                        <input type="text" class="w-full bg-concrete-light border border-gray-200 p-3 font-header text-sm text-concrete-dark focus:border-brick-main outline-none">
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block text-xs font-bold uppercase text-gray-400 mb-2">Property Address</label>
+                    <input type="text" class="w-full bg-concrete-light border border-gray-200 p-3 font-header text-sm text-concrete-dark focus:border-brick-main outline-none">
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-gray-400 mb-2">Type</label>
+                        <select class="w-full bg-concrete-light border border-gray-200 p-3 font-header text-sm text-concrete-dark focus:border-brick-main outline-none">
+                            <option>Apartment</option>
+                            <option>Land</option>
+                            <option>Commercial</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-gray-400 mb-2">Expected Price</label>
+                        <input type="text" class="w-full bg-concrete-light border border-gray-200 p-3 font-header text-sm text-concrete-dark focus:border-brick-main outline-none">
+                    </div>
+                </div>
+
+                <button class="w-full bg-brick-main text-white py-4 font-header font-bold uppercase tracking-widest text-xs hover:bg-concrete-black transition">Submit Listing</button>
+            </form>
+        </div>
+        <div class="absolute bottom-0 left-0 w-full h-1/2 bg-brick-main opacity-10"></div>
+    </section>
+
+    <footer class="bg-concrete-black text-white pt-20 pb-10 border-t border-gray-800">
+        <div class="max-w-[1400px] mx-auto px-6 grid md:grid-cols-4 gap-12 mb-16 border-b border-gray-800 pb-12">
+            <div>
+                <a href="#" class="font-header font-bold text-2xl uppercase tracking-tighter block mb-6">Brick<span class="text-brick-main">&</span>Beam</a>
+                <p class="text-gray-500 text-sm leading-relaxed mb-6">Redefining Real Estate in Bangladesh with integrity, transparency, and solid architectural principles.</p>
+            </div>
+            <div>
+                <h4 class="font-header font-bold text-lg uppercase mb-6 text-gray-300">Navigate</h4>
+                <ul class="space-y-3 font-header text-sm tracking-wide text-gray-500">
+                    <li><a href="listings.html" class="hover:text-white transition">Buy Property</a></li>
+                    <li><a href="sell.html" class="text-white transition">Sell Property</a></li>
+                    <li><a href="land.html" class="hover:text-white transition">Landshare</a></li>
+                    <li><a href="projects.html" class="hover:text-white transition">New Projects</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-header font-bold text-lg uppercase mb-6 text-gray-300">Company</h4>
+                <ul class="space-y-3 font-header text-sm tracking-wide text-gray-500">
+                    <li><a href="#" class="hover:text-white transition">About Us</a></li>
+                    <li><a href="#" class="hover:text-white transition">Careers</a></li>
+                    <li><a href="#" class="hover:text-white transition">Privacy Policy</a></li>
+                    <li><a href="#" class="hover:text-white transition">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-header font-bold text-lg uppercase mb-6 text-gray-300">Contact</h4>
+                <ul class="space-y-4 text-sm text-gray-500">
+                    <li class="flex items-start gap-3"><i class="fa-solid fa-location-dot mt-1 text-brick-main"></i> Level 5, Brick Tower, Gulshan 1, Dhaka-1212</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-phone text-brick-main"></i> +880 1711 555 666</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-envelope text-brick-main"></i> info@brickandbeam.bd</li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-[1400px] mx-auto px-6 text-center text-gray-600 text-xs font-header uppercase tracking-widest">
+            <p>&copy; 2026 Brick & Beam Real Estate. Built for strength.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Intersection Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('is-visible');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-in-section').forEach(section => observer.observe(section));
+
+        // Valuation Logic
+        function calculateValuation() {
+            const areaPrice = document.getElementById('areaSelect').value;
+            const size = document.getElementById('sizeInput').value;
+            const resultBox = document.getElementById('resultBox');
+            const resultText = document.getElementById('valuationResult');
+
+            if (areaPrice && size && size > 0) {
+                const total = parseInt(areaPrice) * parseInt(size);
+                
+                // Formatting to Crore/Lac
+                let formatted = "";
+                if (total >= 10000000) {
+                    formatted = (total / 10000000).toFixed(2) + " Crore";
+                } else {
+                    formatted = (total / 100000).toFixed(2) + " Lac";
+                }
+
+                resultText.innerText = "৳ " + formatted;
+                resultBox.classList.remove('hidden');
+            } else {
+                alert("Please enter a valid size.");
+            }
+        }
+    </script>
+
+</body>
+</html>
